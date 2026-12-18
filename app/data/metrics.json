@@ -1,0 +1,38 @@
+{
+  "pawpularity": {
+    "n": 9885,
+    "oof_rmse": null,
+    "oof_mae": null,
+    "oof_r2": null,
+    "flag_mean_ap": null,
+    "baselines": {
+      "mean": {},
+      "ridge_handcrafted": {},
+      "hgb_handcrafted": {},
+      "ridge_flags_oracle": {}
+    }
+  },
+  "adoption": {
+    "n": 14993,
+    "full": {},
+    "compact": {},
+    "baseline": {},
+    "ablations": {}
+  },
+  "boopguard": {
+    "n_accounts": 5901,
+    "n_train": 4720,
+    "n_test": 1181,
+    "bot_rate": 0.04846636163362142,
+    "roc_auc": 0.8761628269963164,
+    "pr_auc": 0.7290704890364432,
+    "best_f1": 0.7333333333333333,
+    "precision_at_best": 1.0,
+    "recall_at_best": 0.5789473684210527,
+    "threshold": 0.7958026386629852,
+    "precision_at_top5pct": 0.6333333333333333,
+    "recall_at_top5pct": 0.6666666666666666,
+    "mlp_roc_auc": 0.7914091278017107,
+    "mlp_pr_auc": 0.6266788136911728
+  }
+}

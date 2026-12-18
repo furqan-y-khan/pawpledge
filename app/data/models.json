@@ -1,0 +1,172 @@
+{
+  "pawpularity": {
+    "file": "models/pawpularity.onnx",
+    "input_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "input_name": "input",
+    "score_output": "score",
+    "flags_output": "flags",
+    "flags": [
+      "Subject Focus",
+      "Eyes",
+      "Face",
+      "Near",
+      "Action",
+      "Accessory",
+      "Group",
+      "Collage",
+      "Human",
+      "Occlusion",
+      "Info",
+      "Blur"
+    ]
+  },
+  "petcheck": {
+    "file": "models/petcheck.onnx",
+    "input_size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "input_name": "input",
+    "output_name": "logits",
+    "labels_file": "data/imagenet_labels.json",
+    "dog_indices": [
+      151,
+      268
+    ],
+    "cat_indices": [
+      281,
+      285
+    ]
+  },
+  "adoption": {
+    "file": "models/adoption.onnx",
+    "input_name": "input",
+    "output_name": "probs",
+    "features": [
+      "type",
+      "age_months",
+      "fee",
+      "sterilized",
+      "vaccinated",
+      "dewormed",
+      "health",
+      "photo_amt",
+      "paw_score",
+      "flag_0",
+      "flag_1",
+      "flag_2",
+      "flag_3",
+      "flag_4",
+      "flag_5",
+      "flag_6",
+      "flag_7",
+      "flag_8",
+      "flag_9",
+      "flag_10",
+      "flag_11"
+    ]
+  },
+  "boopguard": {
+    "file": "models/boopguard.onnx",
+    "input_name": "features",
+    "output_name": "logit",
+    "features": [
+      "n_events",
+      "active_days",
+      "events_per_active_day",
+      "max_events_1m",
+      "max_events_10m",
+      "max_events_1h",
+      "mean_events_1h",
+      "max_pet_share",
+      "distinct_pets",
+      "distinct_pets_per_event",
+      "mean_interval_cv",
+      "min_interval_sec",
+      "median_interval_sec",
+      "night_share",
+      "max_hour_share",
+      "account_age_days",
+      "is_verified",
+      "prior_donations",
+      "prior_boops",
+      "captcha_fail_rate",
+      "device_accounts",
+      "ip_accounts",
+      "action_boop_share",
+      "action_vote_share",
+      "action_share_share"
+    ],
+    "mean": [
+      33.445762634277344,
+      11.961864471435547,
+      2.77158522605896,
+      1.5775424242019653,
+      3.2495763301849365,
+      6.133262634277344,
+      2.380458116531372,
+      0.09119803458452225,
+      30.751907348632812,
+      0.9441844820976257,
+      1.2339906692504883,
+      15000.998046875,
+      70791.34375,
+      0.25404998660087585,
+      0.23602153360843658,
+      989.1192626953125,
+      0.8495762944221497,
+      0.34851694107055664,
+      24.995338439941406,
+      0.023874368518590927,
+      1.076059341430664,
+      1.1775423288345337,
+      0.8013237118721008,
+      0.14797881245613098,
+      0.0507015697658062
+    ],
+    "std": [
+      34.99531173706055,
+      5.524648189544678,
+      2.4894397258758545,
+      1.0194647312164307,
+      3.845715045928955,
+      7.7171630859375,
+      2.4405338764190674,
+      0.09269022941589355,
+      29.199371337890625,
+      0.13879306614398956,
+      0.7496947646141052,
+      49040.03125,
+      97236.359375,
+      0.16217491030693054,
+      0.15001781284809113,
+      581.2522583007812,
+      0.3574841320514679,
+      0.5936980843544006,
+      4.950941562652588,
+      0.007267130073159933,
+      0.3279772400856018,
+      0.5605593323707581,
+      0.10065906494855881,
+      0.0898832380771637,
+      0.055974386632442474
+    ]
+  }
+}

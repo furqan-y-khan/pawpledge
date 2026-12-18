@@ -1,0 +1,21 @@
+# Large raw data + generated outputs (download with scripts/download_kaggle.py)
+data/raw/
+modeling/outputs/
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+*.zip
+*.kaggle-partial
+*.zip.kaggle-partial
+
+# Node (dev only; the deployed site vendors ONNX Runtime in app/vendor)
+app/node_modules/
+app/package-lock.json
+app/.deploy/
+
+# Local run logs
+kaggle/notebook/run_log*.txt
+docs/screenshots/_raw/

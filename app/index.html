@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PawPledge — Turn boops into bowls</title>
+  <meta name="description" content="PawPledge turns everyday pet-lover moments into steady shelter funding: on-device PawPularity AI scores and coaches photos, verified boops unlock capped sponsor pools, and an adoption-forecast model boosts the pets who need it most." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23156B4A'/%3E%3Cg fill='%23FFF8F1'%3E%3Cellipse cx='30' cy='38' rx='10' ry='13'/%3E%3Cellipse cx='50' cy='29' rx='10' ry='14'/%3E%3Cellipse cx='70' cy='38' rx='10' ry='13'/%3E%3Cellipse cx='84' cy='56' rx='8' ry='10'/%3E%3Cpath d='M50 44c-14 0-26 12-26 24 0 9 8 14 16 12 6-1 8-3 10-3s4 2 10 3c8 2 16-3 16-12 0-12-12-24-26-24z'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/fonts.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="vendor/ort/ort.wasm.min.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/boost" aria-label="PawPledge home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="34" height="34"><circle cx="50" cy="50" r="50" fill="#156B4A"/><g fill="#FFF8F1"><ellipse cx="30" cy="38" rx="10" ry="13"/><ellipse cx="50" cy="29" rx="10" ry="14"/><ellipse cx="70" cy="38" rx="10" ry="13"/><ellipse cx="84" cy="56" rx="8" ry="10"/><path d="M50 44c-14 0-26 12-26 24 0 9 8 14 16 12 6-1 8-3 10-3s4 2 10 3c8 2 16-3 16-12 0-12-12-24-26-24z"/></g></svg>
+        </span>
+        <span class="brand-text">Paw<em>Pledge</em></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#/boost" data-route="boost">Boost a pet</a>
+        <a href="#/spotlight" data-route="spotlight">Spotlight</a>
+        <a href="#/studio" data-route="studio">Shelter Studio</a>
+        <a href="#/plus" data-route="plus">Plus &amp; Sponsors</a>
+        <a href="#/method" data-route="method">Method &amp; costs</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="pill sandbox" title="Payments and sponsor pools are simulated in this demo. No real money moves.">Sandbox demo</span>
+        <button class="streak-chip" id="streakChip" type="button" title="Your daily boop streak">
+          <span aria-hidden="true">🔥</span> <span id="streakCount">0</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <div id="view" class="view"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text small">Paw<em>Pledge</em></span>
+        <p>Built for the <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noopener">PetFinder.my – AI Fur Good</a> hackathon. Every payment, sponsor pool and community action in this demo is <strong>simulated</strong>. No real donations are collected.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#/method">Method &amp; validation</a>
+        <a href="https://github.com/furqan-y-khan/pawpledge" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noopener">Competition</a>
+        <button type="button" id="resetDemo" class="link-btn">Reset demo data</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

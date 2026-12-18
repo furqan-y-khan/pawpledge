@@ -1,0 +1,644 @@
+{
+  "pets": [
+    {
+      "id": "p01",
+      "name": "Mochi",
+      "species": "Cat",
+      "breed": "Domestic Shorthair",
+      "ageMonths": 8,
+      "ageLabel": "8 months",
+      "gender": "Female",
+      "shelter": "SPCA Selangor (demo)",
+      "photo": "assets/pets/p01.jpg",
+      "pawScore": 84,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.57
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.87
+        },
+        {
+          "key": "Face",
+          "prob": 0.24
+        },
+        {
+          "key": "Near",
+          "prob": 0.13
+        },
+        {
+          "key": "Action",
+          "prob": 0.43
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.27
+        },
+        {
+          "key": "Group",
+          "prob": 0.55
+        },
+        {
+          "key": "Collage",
+          "prob": 0.05
+        },
+        {
+          "key": "Human",
+          "prob": 0.56
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.9
+        },
+        {
+          "key": "Info",
+          "prob": 0.62
+        },
+        {
+          "key": "Blur",
+          "prob": 0.57
+        }
+      ],
+      "adoptionProbs": [
+        0.15,
+        0.25,
+        0.25,
+        0.25,
+        0.1
+      ],
+      "adoptionBest": 3,
+      "adoptionLabel": "31\u201390 days",
+      "priority": 0.86,
+      "priorityLabel": "High",
+      "blurb": "Loves chin scratches and sunbeams.",
+      "boopsBase": 45,
+      "raisedBase": 415,
+      "tips": [
+        "Get to eye level and hold a treat above the camera.",
+        "Crop out people so your pet is the star."
+      ]
+    },
+    {
+      "id": "p02",
+      "name": "Biscuit",
+      "species": "Dog",
+      "breed": "Mixed breed",
+      "ageMonths": 18,
+      "ageLabel": "18 months",
+      "gender": "Male",
+      "shelter": "PAWS Malaysia (demo)",
+      "photo": "assets/pets/p02.jpg",
+      "pawScore": 71,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.58
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.09
+        },
+        {
+          "key": "Face",
+          "prob": 0.25
+        },
+        {
+          "key": "Near",
+          "prob": 0.55
+        },
+        {
+          "key": "Action",
+          "prob": 0.17
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.43
+        },
+        {
+          "key": "Group",
+          "prob": 0.54
+        },
+        {
+          "key": "Collage",
+          "prob": 0.05
+        },
+        {
+          "key": "Human",
+          "prob": 0.55
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.66
+        },
+        {
+          "key": "Info",
+          "prob": 0.14
+        },
+        {
+          "key": "Blur",
+          "prob": 0.56
+        }
+      ],
+      "adoptionProbs": [
+        0.15,
+        0.25,
+        0.25,
+        0.25,
+        0.1
+      ],
+      "adoptionBest": 3,
+      "adoptionLabel": "31\u201390 days",
+      "priority": 0.62,
+      "priorityLabel": "Medium",
+      "blurb": "A gentle goofball who thinks he is a lap dog.",
+      "boopsBase": 78,
+      "raisedBase": 310,
+      "tips": [
+        "Get to eye level and hold a treat above the camera.",
+        "Crop out people so your pet is the star."
+      ]
+    },
+    {
+      "id": "p03",
+      "name": "Luna",
+      "species": "Cat",
+      "breed": "Tabby",
+      "ageMonths": 14,
+      "ageLabel": "14 months",
+      "gender": "Female",
+      "shelter": "Paws & Claws Rescue (demo)",
+      "photo": "assets/pets/p03.jpg",
+      "pawScore": 66,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.14
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.69
+        },
+        {
+          "key": "Face",
+          "prob": 0.56
+        },
+        {
+          "key": "Near",
+          "prob": 0.61
+        },
+        {
+          "key": "Action",
+          "prob": 0.5
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.53
+        },
+        {
+          "key": "Group",
+          "prob": 0.75
+        },
+        {
+          "key": "Collage",
+          "prob": 0.05
+        },
+        {
+          "key": "Human",
+          "prob": 0.88
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.38
+        },
+        {
+          "key": "Info",
+          "prob": 0.27
+        },
+        {
+          "key": "Blur",
+          "prob": 0.21
+        }
+      ],
+      "adoptionProbs": [
+        0.15,
+        0.25,
+        0.25,
+        0.25,
+        0.1
+      ],
+      "adoptionBest": 3,
+      "adoptionLabel": "31\u201390 days",
+      "priority": 0.55,
+      "priorityLabel": "Medium",
+      "blurb": "Quiet at first, then endlessly curious.",
+      "boopsBase": 92,
+      "raisedBase": 161,
+      "tips": [
+        "Get to eye level and hold a treat above the camera.",
+        "Crop out people so your pet is the star."
+      ]
+    },
+    {
+      "id": "p04",
+      "name": "Oreo",
+      "species": "Dog",
+      "breed": "Terrier mix",
+      "ageMonths": 6,
+      "ageLabel": "6 months",
+      "gender": "Male",
+      "shelter": "SPCA Selangor (demo)",
+      "photo": "assets/pets/p04.jpg",
+      "pawScore": 78,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.57
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.52
+        },
+        {
+          "key": "Face",
+          "prob": 0.84
+        },
+        {
+          "key": "Near",
+          "prob": 0.71
+        },
+        {
+          "key": "Action",
+          "prob": 0.31
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.93
+        },
+        {
+          "key": "Group",
+          "prob": 0.16
+        },
+        {
+          "key": "Collage",
+          "prob": 0.05
+        },
+        {
+          "key": "Human",
+          "prob": 0.73
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.19
+        },
+        {
+          "key": "Info",
+          "prob": 0.49
+        },
+        {
+          "key": "Blur",
+          "prob": 0.09
+        }
+      ],
+      "adoptionProbs": [
+        0.15,
+        0.25,
+        0.25,
+        0.25,
+        0.1
+      ],
+      "adoptionBest": 3,
+      "adoptionLabel": "31\u201390 days",
+      "priority": 0.74,
+      "priorityLabel": "High",
+      "blurb": "Small legs, huge personality.",
+      "boopsBase": 201,
+      "raisedBase": 159,
+      "tips": [
+        "Get to eye level and hold a treat above the camera.",
+        "Crop out people so your pet is the star."
+      ]
+    },
+    {
+      "id": "p05",
+      "name": "Simba",
+      "species": "Cat",
+      "breed": "Persian mix",
+      "ageMonths": 30,
+      "ageLabel": "2 years",
+      "gender": "Male",
+      "shelter": "Paws & Claws Rescue (demo)",
+      "photo": "assets/pets/p05.jpg",
+      "pawScore": 59,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.74
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.57
+        },
+        {
+          "key": "Face",
+          "prob": 0.84
+        },
+        {
+          "key": "Near",
+          "prob": 0.33
+        },
+        {
+          "key": "Action",
+          "prob": 0.68
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.58
+        },
+        {
+          "key": "Group",
+          "prob": 0.57
+        },
+        {
+          "key": "Collage",
+          "prob": 0.05
+        },
+        {
+          "key": "Human",
+          "prob": 0.81
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.9
+        },
+        {
+          "key": "Info",
+          "prob": 0.48
+        },
+        {
+          "key": "Blur",
+          "prob": 0.65
+        }
+      ],
+      "adoptionProbs": [
+        0.15,
+        0.25,
+        0.25,
+        0.25,
+        0.1
+      ],
+      "adoptionBest": 3,
+      "adoptionLabel": "31\u201390 days",
+      "priority": 0.48,
+      "priorityLabel": "Medium",
+      "blurb": "A regal floof looking for a calm home.",
+      "boopsBase": 45,
+      "raisedBase": 494,
+      "tips": [
+        "Get to eye level and hold a treat above the camera.",
+        "Crop out people so your pet is the star."
+      ]
+    },
+    {
+      "id": "p06",
+      "name": "Coco",
+      "species": "Dog",
+      "breed": "Retriever mix",
+      "ageMonths": 24,
+      "ageLabel": "2 years",
+      "gender": "Female",
+      "shelter": "PAWS Malaysia (demo)",
+      "photo": "assets/pets/p06.jpg",
+      "pawScore": 81,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.68
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.63
+        },
+        {
+          "key": "Face",
+          "prob": 0.94
+        },
+        {
+          "key": "Near",
+          "prob": 0.79
+        },
+        {
+          "key": "Action",
+          "prob": 0.31
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.4
+        },
+        {
+          "key": "Group",
+          "prob": 0.65
+        },
+        {
+          "key": "Collage",
+          "prob": 0.05
+        },
+        {
+          "key": "Human",
+          "prob": 0.47
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.2
+        },
+        {
+          "key": "Info",
+          "prob": 0.16
+        },
+        {
+          "key": "Blur",
+          "prob": 0.1
+        }
+      ],
+      "adoptionProbs": [
+        0.15,
+        0.25,
+        0.25,
+        0.25,
+        0.1
+      ],
+      "adoptionBest": 3,
+      "adoptionLabel": "31\u201390 days",
+      "priority": 0.7,
+      "priorityLabel": "High",
+      "blurb": "Water-loving and everyone's best friend.",
+      "boopsBase": 103,
+      "raisedBase": 186,
+      "tips": [
+        "Get to eye level and hold a treat above the camera.",
+        "Crop out people so your pet is the star."
+      ]
+    },
+    {
+      "id": "p07",
+      "name": "Pepper",
+      "species": "Cat",
+      "breed": "Black domestic",
+      "ageMonths": 4,
+      "ageLabel": "4 months",
+      "gender": "Female",
+      "shelter": "SPCA Selangor (demo)",
+      "photo": "assets/pets/p07.jpg",
+      "pawScore": 74,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.71
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.41
+        },
+        {
+          "key": "Face",
+          "prob": 0.88
+        },
+        {
+          "key": "Near",
+          "prob": 0.5
+        },
+        {
+          "key": "Action",
+          "prob": 0.2
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.41
+        },
+        {
+          "key": "Group",
+          "prob": 0.3
+        },
+        {
+          "key": "Collage",
+          "prob": 0.05
+        },
+        {
+          "key": "Human",
+          "prob": 0.44
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.55
+        },
+        {
+          "key": "Info",
+          "prob": 0.69
+        },
+        {
+          "key": "Blur",
+          "prob": 0.94
+        }
+      ],
+      "adoptionProbs": [
+        0.15,
+        0.25,
+        0.25,
+        0.25,
+        0.1
+      ],
+      "adoptionBest": 3,
+      "adoptionLabel": "31\u201390 days",
+      "priority": 0.6,
+      "priorityLabel": "Medium",
+      "blurb": "A tiny panther with a big purr.",
+      "boopsBase": 204,
+      "raisedBase": 572,
+      "tips": [
+        "Get to eye level and hold a treat above the camera.",
+        "Crop out people so your pet is the star."
+      ]
+    },
+    {
+      "id": "p08",
+      "name": "Tofu",
+      "species": "Dog",
+      "breed": "Shih Tzu mix",
+      "ageMonths": 40,
+      "ageLabel": "3 years",
+      "gender": "Male",
+      "shelter": "PAWS Malaysia (demo)",
+      "photo": "assets/pets/p08.jpg",
+      "pawScore": 63,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.39
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.26
+        },
+        {
+          "key": "Face",
+          "prob": 0.12
+        },
+        {
+          "key": "Near",
+          "prob": 0.19
+        },
+        {
+          "key": "Action",
+          "prob": 0.64
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.06
+        },
+        {
+          "key": "Group",
+          "prob": 0.8
+        },
+        {
+          "key": "Collage",
+          "prob": 0.05
+        },
+        {
+          "key": "Human",
+          "prob": 0.3
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.18
+        },
+        {
+          "key": "Info",
+          "prob": 0.53
+        },
+        {
+          "key": "Blur",
+          "prob": 0.6
+        }
+      ],
+      "adoptionProbs": [
+        0.15,
+        0.25,
+        0.25,
+        0.25,
+        0.1
+      ],
+      "adoptionBest": 3,
+      "adoptionLabel": "31\u201390 days",
+      "priority": 0.5,
+      "priorityLabel": "Medium",
+      "blurb": "Senior gentleman with a spring in his step.",
+      "boopsBase": 111,
+      "raisedBase": 607,
+      "tips": [
+        "Get to eye level and hold a treat above the camera.",
+        "Crop out people so your pet is the star."
+      ]
+    }
+  ]
+}
