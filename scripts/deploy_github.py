@@ -146,8 +146,77 @@ def verify(url=PAGES_URL, tries=30):
     return False
 
 
+WORKFLOW_YML = """name: Deploy PawPledge to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+"""
+
+
+def enable_pages_via_actions():
+    wf = ROOT / ".github" / "workflows" / "pages.yml"
+    wf.parent.mkdir(parents=True, exist_ok=True)
+    wf.write_text(WORKFLOW_YML, encoding="utf-8")
+    run(["git", "add", "-A"], cwd=ROOT)
+    if run(["git", "status", "--porcelain"], cwd=ROOT).stdout.strip():
+        run(["git", "commit", "-m", "Add GitHub Pages workflow"], cwd=ROOT)
+        run(["git", "push", "origin", "main"], cwd=ROOT)
+    status, pages = api("GET", f"/repos/{OWNER}/{REPO}/pages")
+    if status == 404:
+        status, pages = api("POST", f"/repos/{OWNER}/{REPO}/pages", {"build_type": "workflow"})
+    else:
+        status, pages = api("PUT", f"/repos/{OWNER}/{REPO}/pages", {"build_type": "workflow"})
+    print("pages config:", status, pages.get("html_url") if isinstance(pages, dict) else pages)
+    status, _ = api("POST", f"/repos/{OWNER}/{REPO}/actions/workflows/pages.yml/dispatches", {"ref": "main"})
+    print("workflow dispatch:", status, flush=True)
+    for i in range(60):
+        st, runs = api("GET", f"/repos/{OWNER}/{REPO}/actions/workflows/pages.yml/runs?per_page=5")
+        for r in (runs.get("workflow_runs", []) if isinstance(runs, dict) else []):
+            print("run", r.get("id"), r.get("status"), r.get("conclusion"), r.get("html_url"), flush=True)
+            if r.get("status") == "completed":
+                if r.get("conclusion") == "success":
+                    return verify()
+                print("Workflow did not succeed:", r.get("conclusion"), r.get("html_url"))
+                return False
+        time.sleep(10)
+    return False
+
+
 if __name__ == "__main__":
-    steps = sys.argv[1:] or ["repo", "main", "pages", "enable", "verify"]
+    steps = sys.argv[1:] or ["repo", "main", "enable_pages_action", "verify"]
     if "repo" in steps:
         ensure_repo()
     if "main" in steps:
@@ -156,5 +225,7 @@ if __name__ == "__main__":
         push_pages()
     if "enable" in steps:
         enable_pages()
+    if "enable_pages_action" in steps:
+        enable_pages_via_actions()
     if "verify" in steps:
         verify()
