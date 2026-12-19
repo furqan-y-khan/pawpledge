@@ -34,7 +34,7 @@ function modelHtml() {
             <div class="card-title">🎯 PawPularity Vision</div>
             <span class="chip">on-device</span>
           </div>
-          <p class="small muted">EfficientNet-B0 multi-task model: one head predicts the Pawpularity score (0–100), a 12-way head predicts photo composition flags. Trained on 9,912 labelled photos with a 5-fold stratified split.</p>
+          <p class="small muted">EfficientNet-B0 multi-task model: one head predicts the Pawpularity score (0–100), a 12-way head predicts photo composition flags. Trained on 9,885 labelled photos with a 5-fold stratified split.</p>
           <div class="model-kpi">
             <div class="kpi"><div class="k-label">OOF RMSE</div><div class="k-value">${num(paw.oof_rmse, 2)}</div></div>
             <div class="kpi"><div class="k-label">OOF R²</div><div class="k-value">${num(paw.oof_r2, 2)}</div></div>
@@ -110,7 +110,8 @@ function modelHtml() {
             <div class="card-title" style="margin-bottom:8px">🔍 Honest limitations</div>
             <ul class="bullets">
               <li><strong>Distribution shift:</strong> the Adoption Prediction dataset is from 2019 Malaysia; PawPularity is derived from historical page views. Scores are relative signals, not guarantees.</li>
-              <li><strong>Correlation ≠ causation:</strong> better photo flags correlate with adoption in the data; we do not claim they cause it.</li>
+              <li><strong>Correlation ≠ causation:</strong> these are predictive associations in historical starter data; we do not claim that changing a photo flag causes a faster adoption.</li>
+              <li><strong>Coaching flags are descriptive:</strong> in the PawPularity starter data the 12 composition flags are only weakly correlated with the score (|r| &lt; 0.03), so we treat tips as expert-informed heuristics rather than learned causal effects.</li>
               <li><strong>Synthetic fraud data:</strong> BoopGuard validates the pipeline; real logs would need retraining and monitoring.</li>
               <li><strong>Compact app model vs Notebook model:</strong> the app ships a smaller deployable adoption model; the Notebook reports both so the tradeoff is visible.</li>
               <li><strong>Demo data:</strong> payments, sponsor pools and community counts are simulated; sample pets are from the PetFinder starter datasets.</li>
@@ -244,10 +245,10 @@ export async function renderMethod(root) {
         </div>
         <div class="flex">
           <a class="btn btn-primary btn-small" href="https://github.com/furqan-y-khan/pawpledge" target="_blank" rel="noopener">GitHub repository</a>
+          <a class="btn btn-ghost btn-small" href="https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models" target="_blank" rel="noopener">Kaggle Notebook</a>
           <a class="btn btn-ghost btn-small" href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noopener">PetFinder.my – AI Fur Good</a>
-          <a class="btn btn-ghost btn-small" href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noopener">Kaggle Notebook &amp; Writeup</a>
         </div>
-        <p class="small muted" style="margin-top:10px">Data: PetFinder.my Adoption Prediction (14,993 profiles) and Pawpularity Contest (9,912 photos) starter datasets; synthetic engagement and account logs generated with documented seeds.</p>
+        <p class="small muted" style="margin-top:10px">Data: PetFinder.my Adoption Prediction (14,993 profiles) and Pawpularity Contest (9,885 photos) starter datasets; synthetic engagement and account logs generated with documented seeds.</p>
       </div>
     </section>
   `;

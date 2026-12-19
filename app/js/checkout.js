@@ -3,19 +3,22 @@ import { store } from "./store.js";
 import { openModal, closeModal, rm, esc, niceDate, toast } from "./ui.js";
 
 export function openDonateModal(amount, target = "PetFinder.my rescue fund (demo)", onDone) {
-  const entry = store.donate(amount, target);
+  const fee = Math.round((amount * 0.029 + 1.0) * 100) / 100;
+  const net = Math.round((amount - fee) * 100) / 100;
   openModal(`
     <span class="eyebrow">Sandbox checkout</span>
     <h2 id="modalTitle">Donate ${rm(amount, 0)}</h2>
     <p class="small muted">This is a simulated payment. No card is charged and no real money moves.</p>
     <div class="sandbox-note">🔒 <span><strong>Demo mode.</strong> In production this opens a hosted FPX/card checkout (e.g. Stripe or Billplz) with receipts emailed to the donor and shelter.</span></div>
     <div class="price-line"><span>Donation to verified shelter fund</span><strong>${rm(amount)}</strong></div>
-    <div class="price-line"><span>Estimated payment fee (2.9% + RM1)</span><span>${rm(entry.fee)}</span></div>
-    <div class="price-line" style="border-bottom:none"><span>Net to rescue fund</span><strong>${rm(entry.net)}</strong></div>
+    <div class="price-line"><span>Estimated payment fee (2.9% + RM1)</span><span>${rm(fee)}</span></div>
+    <div class="price-line" style="border-bottom:none"><span>Net to rescue fund</span><strong>${rm(net)}</strong></div>
     <button class="btn btn-coral btn-block" type="button" id="confirmDonate" style="margin-top:14px">Simulate payment ${rm(amount, 0)} →</button>
     <button class="btn btn-ghost btn-block" type="button" id="cancelDonate" style="margin-top:8px">Cancel</button>
   `);
   document.getElementById("confirmDonate")?.addEventListener("click", () => {
+    const entry = store.donate(amount, target, "sandbox-card");
+    if (!entry) { toast("That amount doesn't look right."); return; }
     openModal(`
       <span class="eyebrow">Sandbox receipt</span>
       <h2 id="modalTitle">Thank you! 🧡</h2>
@@ -34,12 +37,7 @@ export function openDonateModal(amount, target = "PetFinder.my rescue fund (demo
     });
     toast("Sandbox donation recorded 🧡");
   });
-  document.getElementById("cancelDonate")?.addEventListener("click", () => {
-    store.state.ledger = store.state.ledger.filter((e) => e.id !== entry.id);
-    store.state.user.totalDonated = Math.max(0, Math.round((store.state.user.totalDonated - amount) * 100) / 100);
-    store.save();
-    closeModal();
-  });
+  document.getElementById("cancelDonate")?.addEventListener("click", closeModal);
 }
 
 export function openPlanModal(plan, onDone) {
@@ -78,20 +76,20 @@ export function openPlanModal(plan, onDone) {
 }
 
 export function openSponsorModal({ name, budget, rate }, onDone) {
-  const pool = store.addBoopPool({ name, budget, rate });
   openModal(`
     <span class="eyebrow">Sandbox sponsor invoice</span>
     <h2 id="modalTitle">Fund a Boop Pool</h2>
-    <p class="small muted">${esc(pool.name)} — “${esc(pool.sponsor)}”. In production this is an invoiced cause-marketing package with a signed insertion order.</p>
-    <div class="sandbox-note">🧾 <span><strong>Demo mode.</strong> No invoice is sent and no money moves. The pool below is added locally so you can test the flow.</span></div>
-    <div class="price-line"><span>Pool budget (hard cap)</span><strong>${rm(pool.budget)}</strong></div>
-    <div class="price-line"><span>Conversion rate</span><span>${rm(pool.rate)} per verified boop / vote</span></div>
-    <div class="price-line"><span>Maximum verified actions</span><span>${Math.floor(pool.budget / pool.rate).toLocaleString()}</span></div>
+    <p class="small muted">${esc(name)} — “You (demo sponsor)”. In production this is an invoiced cause-marketing package with a signed insertion order.</p>
+    <div class="sandbox-note">🧾 <span><strong>Demo mode.</strong> No invoice is sent and no money moves. The pool is only added after you confirm below.</span></div>
+    <div class="price-line"><span>Pool budget (hard cap)</span><strong>${rm(budget)}</strong></div>
+    <div class="price-line"><span>Conversion rate</span><span>${rm(rate)} per verified boop / vote</span></div>
+    <div class="price-line"><span>Maximum verified actions</span><span>${Math.floor(budget / rate).toLocaleString()}</span></div>
     <div class="price-line" style="border-bottom:none"><span>Fraud protection</span><span>BoopGuard scoring + caps</span></div>
-    <button class="btn btn-coral btn-block" type="button" id="confirmSponsor" style="margin-top:14px">Fund sandbox pool ${rm(pool.budget, 0)} →</button>
+    <button class="btn btn-coral btn-block" type="button" id="confirmSponsor" style="margin-top:14px">Fund sandbox pool ${rm(budget, 0)} →</button>
     <button class="btn btn-ghost btn-block" type="button" id="cancelSponsor" style="margin-top:8px">Cancel</button>
   `);
   document.getElementById("confirmSponsor")?.addEventListener("click", () => {
+    const pool = store.addBoopPool({ name, budget, rate });
     store.state.invoices.unshift({
       id: pool.id, type: "sponsor", amount: pool.budget, name: pool.name, ts: Date.now(),
     });
@@ -100,9 +98,5 @@ export function openSponsorModal({ name, budget, rate }, onDone) {
     toast(`Sandbox Boop Pool funded: ${rm(pool.budget, 0)} 🎉`);
     if (typeof onDone === "function") onDone(pool);
   });
-  document.getElementById("cancelSponsor")?.addEventListener("click", () => {
-    store.state.pools = store.state.pools.filter((p) => p.id !== pool.id);
-    store.save();
-    closeModal();
-  });
+  document.getElementById("cancelSponsor")?.addEventListener("click", closeModal);
 }

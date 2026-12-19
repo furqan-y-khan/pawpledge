@@ -183,11 +183,14 @@ export async function boopRisk(features) {
     const v = features?.[f];
     return Number.isFinite(Number(v)) ? Number(v) : 0;
   });
-  const norm = normalizeVector(raw, def.mean, def.std);
+  const norm = def.normalize_in_model
+    ? raw
+    : normalizeVector(raw, def.mean, def.std);
   const tensor = new ORT.Tensor("float32", Float32Array.from(norm), [1, norm.length]);
   const out = await S.sessions.boopguard.run({ [def.input_name]: tensor });
-  const logit = Number(out[def.output_name].data[0]);
-  return 1 / (1 + Math.exp(-logit));
+  const value = Number(out[def.output_name].data[0]);
+  if (def.apply_sigmoid === false) return Math.max(0, Math.min(1, value));
+  return 1 / (1 + Math.exp(-value));
 }
 
 /** Draw a 1080x1350 shareable PawCard into the given canvas. */
@@ -197,7 +200,7 @@ export async function drawPawCard(canvas, img, data) {
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d");
-  const { name = "My pet", score = 0, grade = "", species = "", flagStatuses = [] } = data;
+  const { name = "My pet", score = 0, grade = "", species = "", flagStatuses = [], plus = false } = data;
   // cover-fit image
   const iw = img.naturalWidth || img.width;
   const ih = img.naturalHeight || img.height;
@@ -245,6 +248,14 @@ export async function drawPawCard(canvas, img, data) {
   ctx.fill();
   ctx.fillStyle = "#156b4a";
   ctx.fillText(chipText, W - chipW - 34, 93);
+  if (plus) {
+    roundRect(64, 166, 196, 48, 24);
+    ctx.fillStyle = "#ffb703";
+    ctx.fill();
+    ctx.font = '800 24px "Inter", sans-serif';
+    ctx.fillStyle = "#2b1d00";
+    ctx.fillText("★ PLUS CARD", 84, 198);
+  }
 
   // score disc
   const cx = 208;

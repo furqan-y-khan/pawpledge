@@ -18,4 +18,13 @@ app/.deploy/
 
 # Local run logs
 kaggle/notebook/run_log*.txt
+kaggle/notebook/stream_*.log
+kaggle/notebook/logs_*.txt
+kaggle/outputs/
 docs/screenshots/_raw/
+
+# Video working files (the final MP4/cover/screenshots are kept in docs/media)
+docs/media/tts/
+docs/media/raw_video/
+docs/media/frames/
+docs/media/*.wav

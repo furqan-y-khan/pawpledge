@@ -13,7 +13,7 @@ import { gradeFor, interpretFlags, ADOPTION_LABELS, FLAG_META } from "../insight
 const state = {
   img: null, url: null, filename: "", petId: null, analysis: null,
   petName: "", adoption: null, adoptionInput: null, status: "idle", error: "",
-  source: "",
+  source: "", compare: { results: [], busy: false },
 };
 
 const SAMPLE_LIMIT = 4;
@@ -151,6 +151,10 @@ export async function renderBoost(root) {
     } else if (e.target && e.target.id === "petNameInput") {
       state.petName = e.target.value;
       redrawCard();
+    } else if (e.target && e.target.id === "compareInput") {
+      const files = Array.from(e.target.files || []).slice(0, 3);
+      e.target.value = "";
+      if (files.length) await runCompare(files);
     } else if (e.target && e.target.id === "adoptionSpecies" && state.adoption) {
       // species change without re-submitting: just leave; next submit uses new value
     }
@@ -233,7 +237,6 @@ function paintAnalyzer() {
         </div>
         <p class="tiny muted" style="margin-top:10px">Or try a demo pet from the PetFinder.my starter dataset.</p>
       </div>
-      <div id="uploadError" class="tiny" style="color:#a33a20;margin-top:8px"></div>
     `;
   }
 
@@ -246,7 +249,7 @@ function paintAnalyzer() {
           <span class="chip line">~6 MB model, cached</span>
         </div>
         <div class="stack" style="gap:12px">
-          <div class="flex" style="align-items:flex-start"><span class="inline-icon">🎯</span><div><strong>PawScore 0–100</strong><br><span class="small muted">A photo-appeal estimate trained on 9,912 labelled PetFinder photos.</span></div></div>
+          <div class="flex" style="align-items:flex-start"><span class="inline-icon">🎯</span><div><strong>PawScore 0–100</strong><br><span class="small muted">A photo-appeal estimate trained on 9,885 labelled PetFinder photos.</span></div></div>
           <div class="flex" style="align-items:flex-start"><span class="inline-icon">🔍</span><div><strong>12 composition flags</strong><br><span class="small muted">Focus, eyes, face, blur, clutter and more — each with a fix tip.</span></div></div>
           <div class="flex" style="align-items:flex-start"><span class="inline-icon">🏠</span><div><strong>Adoption outlook</strong><br><span class="small muted">Trained on 14,993 starter profiles; see expected adoption pace after the photo scan.</span></div></div>
           <div class="flex" style="align-items:flex-start"><span class="inline-icon">🐶</span><div><strong>Pet check</strong><br><span class="small muted">A lightweight ImageNet model spots cats, dogs and non-pet uploads.</span></div></div>
@@ -256,6 +259,8 @@ function paintAnalyzer() {
       </div>
     </div>
   `;
+  const errEl = document.getElementById("uploadError");
+  if (errEl && state.status !== "error") errEl.textContent = "";
 }
 
 async function pickImageFromFile(file) {
@@ -287,6 +292,12 @@ async function pickImageFromUrl(src, pet) {
 }
 
 async function beginAnalysis({ img, url, filename, petName, petId, source }) {
+  if (!store.canAnalyze()) {
+    toast("Free plan: 10 photo reports per day. Pet Parent Plus unlocks unlimited reports and best-pick.", 4200);
+    state.status = "idle";
+    paintAnalyzer();
+    return;
+  }
   state.img = img;
   state.url = url;
   state.filename = filename;
@@ -296,6 +307,7 @@ async function beginAnalysis({ img, url, filename, petName, petId, source }) {
   state.status = "loading";
   state.analysis = null;
   state.adoption = null;
+  state.compare = { results: [], busy: false };
   state.error = "";
   paintAnalyzer();
   paintResults();
@@ -325,6 +337,7 @@ function resetPhoto() {
   state.status = "idle";
   state.error = "";
   state.adoption = null;
+  state.compare = { results: [], busy: false };
   paintAnalyzer();
   paintResults();
 }
@@ -546,6 +559,8 @@ function paintResults() {
       </div>
     </div>
 
+    <div class="card" style="margin-top:16px" id="compareCard">${compareHtml()}</div>
+
     <div class="card card-dark" style="margin-top:16px">
       <div class="grid grid-2" style="gap:22px;align-items:center">
         <div>
@@ -559,6 +574,68 @@ function paintResults() {
   `;
 
   redrawCard();
+}
+
+function compareHtml() {
+  const parentPlan = store.state.user.plan?.key === "parent";
+  const results = state.compare.results || [];
+  const bestScore = results.length ? Math.max(...results.map((r) => r.score)) : null;
+  return `
+    <div class="card-head">
+      <div class="card-title">⭐ Multi-photo best-pick</div>
+      <span class="chip ${parentPlan ? "" : "line"}">${parentPlan ? "Pet Parent Plus · active" : "Pet Parent Plus feature"}</span>
+    </div>
+    <p class="small muted" style="margin-bottom:10px">Pet lovers often have five almost-identical photos. Plus members can score up to three at once and let PawPularity pick the strongest photo for the listing.</p>
+    ${parentPlan ? `
+      <div class="flex" style="margin-bottom:10px">
+        <label class="btn btn-soft btn-small" for="compareInput">＋ Choose up to 3 photos</label>
+        <input type="file" id="compareInput" accept="image/*" multiple hidden />
+        ${state.compare.busy ? `<span class="analyzing" style="padding:7px 12px"><span class="spinner"></span> Scoring photos…</span>` : ""}
+      </div>
+      ${results.length ? `
+        <div class="grid grid-3">
+          ${results.map((r) => `
+            <div class="card" style="padding:10px;border-color:${r.score === bestScore ? "var(--green)" : "var(--line)"}">
+              <img src="${esc(r.url)}" alt="${esc(r.name)}" style="border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%" />
+              <div class="flex between" style="margin-top:7px">
+                <strong>${esc(r.name)}</strong>
+                <span class="pet-score">${Math.round(r.score)}</span>
+              </div>
+              ${r.score === bestScore ? `<span class="chip" style="margin-top:5px">✓ Best pick</span>` : ""}
+            </div>`).join("")}
+        </div>
+        <p class="tiny muted" style="margin-top:8px">Best pick: <strong>${esc(results.reduce((a, b) => (b.score > a.score ? b : a)).name)}</strong> — lead with that photo. Scores are model estimates, not guarantees.</p>
+      ` : `<p class="tiny muted">Pick two or three photos of the same pet to see which scores highest.</p>`}
+    ` : `
+      <div class="flex between" style="background:var(--bg-2);border:1px dashed var(--line-strong);border-radius:14px;padding:12px 14px">
+        <span class="small">🔒 Unlock unlimited reports, best-pick and premium cards with <strong>Pet Parent Plus (RM9.90/mo)</strong>.</span>
+        <a class="btn btn-coral btn-small" href="#/plus">Unlock Plus →</a>
+      </div>
+    `}
+  `;
+}
+
+async function runCompare(files) {
+  state.compare.busy = true;
+  state.compare.results = [];
+  let box = document.getElementById("compareCard");
+  if (box) box.innerHTML = compareHtml();
+  const results = [];
+  for (const file of files) {
+    try {
+      const { img, url, name } = await loadImageFromFile(file);
+      const analysis = await analyzePhoto(img);
+      results.push({ img, url, name, score: analysis.score });
+      state.compare.results = results.slice();
+      box = document.getElementById("compareCard");
+      if (box) box.innerHTML = compareHtml();
+    } catch (e) {
+      toast(e.message || "One of the photos could not be read.");
+    }
+  }
+  state.compare.busy = false;
+  box = document.getElementById("compareCard");
+  if (box) box.innerHTML = compareHtml();
 }
 
 let redrawTimer = null;
@@ -578,6 +655,7 @@ async function drawCardNow() {
       grade: gradeFor(state.analysis.score).label,
       species: state.analysis.pet?.species || "",
       flagStatuses: statuses,
+      plus: store.state.user.plan?.key === "parent",
     });
   } catch (e) {
     console.warn("Could not draw PawCard", e);

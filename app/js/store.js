@@ -54,6 +54,7 @@ const DEFAULT_STATE = () => ({
   invoices: [],
   battleVotes: {}, // battleId -> { choice, day, amount }
   sponsorPools: [], // user-created demo pools are part of pools
+  usage: { day: null, analyses: 0 }, // free plan: up to 10 photo reports per day
 });
 
 function clone(obj) {
@@ -233,8 +234,19 @@ export const store = {
   },
 
   recordAnalysis(petName = "uploaded pet") {
+    const today = localDayKey();
+    if (!this.state.usage || this.state.usage.day !== today) {
+      this.state.usage = { day: today, analyses: 0 };
+    }
+    this.state.usage.analyses += 1;
     this.state.user.analyses += 1;
     this.save();
+  },
+
+  canAnalyze() {
+    if (this.state.user.plan?.key === "parent") return true;
+    const u = this.state.usage;
+    return !u || u.day !== localDayKey() || (u.analyses || 0) < 10;
   },
 
   sumLedger(type) {

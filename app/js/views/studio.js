@@ -1,6 +1,6 @@
 // Shelter Studio: priority queue, unit economics snapshot, BoopGuard risk console, embed snippet.
 import { store } from "../store.js";
-import { toast, esc, rm, openModal } from "../ui.js";
+import { toast, esc, rm, niceDate } from "../ui.js";
 import { demo, loadDemo } from "../data.js";
 import { refreshChrome } from "../chrome.js";
 import { boopRisk, getConfig, ensureModel } from "../ml.js";
@@ -135,6 +135,38 @@ function bodyHtml() {
 
     <section class="section">
       <div class="card">${guardHtml()}</div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🧾 Sandbox ledger</div>
+          <span class="chip line">local device · simulated</span>
+        </div>
+        <p class="small muted" style="margin-bottom:10px">Every sandbox donation, boop conversion, battle vote and subscription on this device is written here. In production the same ledger would record payment-gateway webhooks, payout statements and sponsor invoices.</p>
+        ${store.state.ledger.length ? `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>When</th><th>Type</th><th>Amount</th><th>Note</th></tr></thead>
+              <tbody>
+                ${store.state.ledger.slice(0, 12).map((e) => `
+                  <tr>
+                    <td>${esc(niceDate(e.ts))}</td>
+                    <td>${esc(e.type)}</td>
+                    <td><strong>${rm(e.amount, 2)}</strong></td>
+                    <td>${esc(e.note || e.target || e.planName || "")}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        ` : `<p class="small muted" style="background:#fbf6ee;border-radius:12px;padding:12px">No sandbox activity yet. Boop a pet, donate, subscribe or fund a pool and your ledger will appear here.</p>`}
+        <div class="flex" style="margin-top:12px;gap:18px">
+          <span class="small"><strong>${rm(store.sumLedger("donation"), 0)}</strong> donations</span>
+          <span class="small"><strong>${rm(store.sumLedger("boop") + store.sumLedger("battle"), 0)}</strong> sponsor unlocks</span>
+          <span class="small"><strong>${rm(store.sumLedger("subscription"), 0)}</strong> subscriptions</span>
+          ${store.state.user.plan ? `<span class="chip">${esc(store.state.user.plan.name)} active</span>` : ""}
+        </div>
+      </div>
     </section>
 
     <section class="section">

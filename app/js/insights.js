@@ -4,23 +4,23 @@
 
 export const FLAG_META = [
   {
-    key: "Subject Focus", label: "Subject in focus", good: 1, weight: 3,
-    badTip: "Tap to focus on your pet's face and shoot in brighter light.",
-    goodTip: "Sharp subject — keep this framing.",
+    key: "Subject Focus", label: "Clean, focused framing", good: 1, weight: 3,
+    badTip: "Try a cleaner background and frame your pet clearly — not too close or too far.",
+    goodTip: "Pet stands out against a clean background.",
   },
   {
     key: "Eyes", label: "Eyes visible", good: 1, weight: 3,
-    badTip: "Get to eye level and hold a treat just above the camera.",
+    badTip: "Get both eyes facing the camera, with at least one clear pupil (a treat above the lens helps).",
     goodTip: "Eye contact makes the photo feel personal.",
   },
   {
     key: "Face", label: "Face visible", good: 1, weight: 3,
-    badTip: "Show the whole face — avoid shots of the back of the head.",
+    badTip: "Show a clear face looking toward the camera — avoid shots of the back of the head.",
     goodTip: "A clear face helps people connect with your pet.",
   },
   {
     key: "Near", label: "Close-up", good: 1, weight: 2,
-    badTip: "Move closer so your pet fills most of the frame.",
+    badTip: "Move closer so one pet fills about half of the frame.",
     goodTip: "Close framing puts your pet front and centre.",
   },
   {
@@ -36,14 +36,14 @@ export const FLAG_META = [
     info: true,
   },
   {
-    key: "Group", label: "Multiple pets", good: null, weight: 0,
+    key: "Group", label: "More than one pet", good: null, weight: 0,
     badTip: "",
     goodTip: "",
     info: true,
   },
   {
-    key: "Collage", label: "Collage", good: 0, weight: 2,
-    badTip: "Use a single photo instead of a collage.",
+    key: "Collage", label: "Not digitally retouched", good: 0, weight: 2,
+    badTip: "Use a single, unedited photo instead of a collage or digital frame.",
     goodTip: "Single-photo framing — nice and clean.",
   },
   {
