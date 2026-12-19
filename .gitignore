@@ -21,6 +21,7 @@ kaggle/notebook/run_log*.txt
 kaggle/notebook/stream_*.log
 kaggle/notebook/logs_*.txt
 kaggle/notebook/code_cells_dump.txt
+kaggle/notebook/cells/
 kaggle/outputs/
 docs/screenshots/_raw/
 
@@ -31,3 +32,7 @@ docs/media/frames/
 docs/media/*.wav
 submission_package/
 docs/pawpledge_submission_assets.zip
+scripts/_test_*.py
+scripts/probe_*.py
+scripts/search_kaggle_bundles.py
+scripts/assemble_preview_metrics.py

@@ -45,9 +45,9 @@ docs/                    Concept, plan, submission checklist, screenshots
 
 | Model | Architecture | Validation | Size |
 |---|---|---|---|
-| **PawPularity Vision** | EfficientNet-B0, 13 heads (score + 12 flags), 5-fold CV | OOF RMSE / MAE / R², per-flag AP/AUC, error analysis — see `metrics.json` | ~17 MB |
-| **Adoption Forecaster** | Full: LightGBM on tabular + description TF-IDF/SVD + photo features. App: compact 21-feature MLP | 5-fold QWK, baselines, ablation ladder | <0.1 MB |
-| **BoopGuard** | LightGBM + deployable MLP on 25 account-behaviour features | Held-out-account ROC-AUC / PR-AUC on **synthetic** logs | <0.1 MB |
+| **PawPularity Vision** | EfficientNet-B0, 13 heads (score + 12 flags), 5-fold CV | **OOF RMSE 19.76**, MAE 14.58, R² 0.079, flag mAP 0.696 (mean baseline 20.59); best-fold ONNX RMSE 19.15 | ~17 MB |
+| **Adoption Forecaster** | Full: LightGBM on tabular + description TF-IDF/SVD + photo features. App: compact 21-feature MLP | Full **QWK 0.408**; browser MLP **QWK 0.293**; ablations + baselines in `metrics.json` | <0.1 MB |
+| **BoopGuard** | LightGBM + deployable MLP on 25 account-behaviour features | Held-out-account **ROC-AUC 0.876 / PR-AUC 0.729** on **synthetic** logs (bot rate 4.8%) | <0.1 MB |
 | **PetCheck** | ImageNet MobileNetV3-Small | Cat vs dog vs not-a-pet check (client-side) | ~10 MB |
 
 ## Run the app locally
@@ -72,8 +72,8 @@ It trains all three models, saves OOF predictions / figures / ONNX exports / `me
 
 ## Data and honesty notes
 
-- Starter data only: PetFinder.my Adoption Prediction (14,993 profiles) and Pawpularity Contest (9,885
-  deduplicated photos) from Kaggle; no live PetFinder.my pages are scraped or queried.
+- Starter data only: PetFinder.my Adoption Prediction (14,993 profiles) and the competition's Pawpularity
+  starter data (9,912 labelled photos) from Kaggle; no live PetFinder.my pages are scraped or queried.
 - BoopGuard is trained on **documented synthetic** engagement logs (the competition explicitly allows synthetic
   transaction logs for testing flows). Production would retrain on production event logs.
 - Photo flags and adoption labels are **correlational**; PawPularity is derived from historical page views.

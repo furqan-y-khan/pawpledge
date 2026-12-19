@@ -1,41 +1,46 @@
 # Final manual steps (YouTube + Kaggle Writeup)
 
-The engineering, models, demo, notebook, writeup text, cover, screenshots and video are prepared. Two steps
-require your logged-in accounts (the API token can't create a Kaggle Writeup or upload to YouTube):
+The engineering, models, demo, notebook, writeup text, cover, screenshots and video are ready.
+Two steps need your logged-in accounts (the Kaggle API token cannot create a Writeup, and YouTube needs a Google login).
 
 ## 1) Upload the demo video to YouTube (≤ 3 minutes)
 
-1. Go to https://studio.youtube.com and upload `docs/media/pawpledge_demo_3min.mp4`.
-2. Title suggestion: **PawPledge — Turn boops into bowls (PetFinder.my AI Fur Good demo)**.
-3. Visibility: **Unlisted** is fine if the judges can open the link; **Public** is even simpler.
-4. Add the link here so the Writeup and app can link it: `docs/video_url.txt`
-5. (If you want me to do this for you: log into YouTube in Chrome, close Chrome, and tell me which profile to
-   use — I can drive the upload with Playwright.)
+1. Open https://studio.youtube.com and upload `docs/media/pawpledge_demo_3min.mp4` (142 s, 1280×720, voiceover).
+2. Use the ready-made title/description/tags in `docs/media/youtube_metadata.md`.
+3. Visibility: **Public** or **Unlisted** (both let judges open the link).
+4. Paste the final URL into `docs/video_url.txt`, then run:
+   `python scripts/fill_writeup.py`
+   (this updates the video link inside the Writeup + `writeup_body.md`).
+5. If you'd like me to automate the upload: sign in to YouTube in Chrome, close Chrome, and tell me — I can drive the upload with Playwright.
 
 ## 2) Create and submit the Kaggle Writeup
 
-1. Open https://www.kaggle.com/competitions/petfinder-ai-fur-good and click the Writeup / Projects area.
-2. Create one Writeup; choose **Main Track** if a track is requested.
-3. **Title:** PawPledge — Turn boops into bowls
-4. **Subtitle:** On-device AI that turns everyday pet-lover moments into steady funding for shelters and rescuers.
-5. **Body:** paste `docs/writeup_final.md` (keep it under 1,500 words; the filled version is ~1,3xx words).
-6. **Media Gallery:** upload:
+1. Open https://www.kaggle.com/competitions/petfinder-ai-fur-good → Writeups → create one Writeup.
+2. Choose **Main Track** if a track is requested.
+3. **Title:** `PawPledge — Turn boops into bowls`
+4. **Subtitle:** `On-device AI that turns everyday pet-lover moments into steady funding for shelters and rescuers.`
+5. **Body:** paste the content of `docs/writeup_body.md` (starts with `**Live demo:**`; ≈1,390 words, under 1,500).
+6. **Media Gallery:**
    - `docs/media/cover.png` (cover)
-   - `docs/media/screenshots/01_home.png` … `10_method_costs.png` (product screenshots)
-   - the YouTube video link from step 1
+   - `docs/media/screenshots/01_home.png` … `12_mobile_spotlight.png`
+   - YouTube link from step 1
 7. **Project Files:** attach the public Notebook
    `https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models`
-   (or "Add Notebook" → search `pawpledge-ai-fur-good-models`).
-8. **Links inside the body/fields:**
+   (or search `pawpledge-ai-fur-good-models` via "Add Notebook").
+8. Links already inside the body:
    - Live demo: https://furqan-y-khan.github.io/pawpledge/
    - GitHub: https://github.com/furqan-y-khan/pawpledge
-9. Click **Submit** (not just save draft). You can edit/resubmit until 2027-02-28 23:59 UTC.
+   - Notebook: https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models
+9. Click **Submit** (not just save draft). You can edit/resubmit until **2027-02-28 23:59 UTC**.
 
-## What is already live
+## Already live / verified
 
 - GitHub repo (public): https://github.com/furqan-y-khan/pawpledge
 - Live demo (public, GitHub Pages): https://furqan-y-khan.github.io/pawpledge/
-- Kaggle Notebook (public): https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models
-- Video (local): `docs/media/pawpledge_demo_3min.mp4` (141 s, 1280×720, narration)
+- Public Kaggle Notebook: https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models
+- Embeddable-widget demo page: https://furqan-y-khan.github.io/pawpledge/embed_demo.html
+- Video (local, final asset): `docs/media/pawpledge_demo_3min.mp4`
 - Cover: `docs/media/cover.png`
-- Writeup body: `docs/writeup_final.md` (tokens filled from the Notebook metrics)
+- Screenshots: `docs/media/screenshots/`
+- Writeup body: `docs/writeup_body.md` (tokens filled from the Notebook's `metrics.json`)
+- Packaged assets + links: `submission_package/` and `docs/pawpledge_submission_assets.zip`

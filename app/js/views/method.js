@@ -34,7 +34,7 @@ function modelHtml() {
             <div class="card-title">🎯 PawPularity Vision</div>
             <span class="chip">on-device</span>
           </div>
-          <p class="small muted">EfficientNet-B0 multi-task model: one head predicts the Pawpularity score (0–100), a 12-way head predicts photo composition flags. Trained on 9,885 labelled photos with a 5-fold stratified split.</p>
+          <p class="small muted">EfficientNet-B0 multi-task model: one head predicts the Pawpularity score (0–100), a 12-way head predicts photo composition flags. Trained on 9,912 labelled photos with a 5-fold stratified split.</p>
           <div class="model-kpi">
             <div class="kpi"><div class="k-label">OOF RMSE</div><div class="k-value">${num(paw.oof_rmse, 2)}</div></div>
             <div class="kpi"><div class="k-label">OOF R²</div><div class="k-value">${num(paw.oof_r2, 2)}</div></div>
@@ -248,7 +248,7 @@ export async function renderMethod(root) {
           <a class="btn btn-ghost btn-small" href="https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models" target="_blank" rel="noopener">Kaggle Notebook</a>
           <a class="btn btn-ghost btn-small" href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noopener">PetFinder.my – AI Fur Good</a>
         </div>
-        <p class="small muted" style="margin-top:10px">Data: PetFinder.my Adoption Prediction (14,993 profiles) and Pawpularity Contest (9,885 photos) starter datasets; synthetic engagement and account logs generated with documented seeds.</p>
+        <p class="small muted" style="margin-top:10px">Data: PetFinder.my Adoption Prediction (14,993 profiles) and Pawpularity starter data (9,912 labelled photos); synthetic engagement and account logs generated with documented seeds.</p>
       </div>
     </section>
   `;

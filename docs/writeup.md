@@ -31,8 +31,8 @@ PetFinder.my pet pages (two lines of HTML).
 4. **Shelter Studio.** A demo dashboard with the boost-priority queue, predicted pace, slow-adoption risk, CSV
    export, embed snippet and a **BoopGuard** console where judges switch between a devoted fan and a bot burst
    and watch the exported ONNX model score each account.
-5. **Premium.** Pet Parent Plus (RM9.90/mo: unlimited reports, **multi-photo best-pick**, coaching history,
-   premium cards/badges, impact report) and Shelter Pro (RM49/mo: bulk scoring, forecasts, priority queue,
+5. **Premium.** Pet Parent Plus (RM9.90/mo: unlimited reports, **multi-photo best-pick**,
+   premium cards/badges, early access to new coaching features) and Shelter Pro (RM49/mo: bulk scoring, forecasts, priority queue,
    analytics, export, widget; first 20 listings free).
 
 ## Who pays, and how the money moves
@@ -53,16 +53,17 @@ estimated fees, net-to-shelter and reference IDs so judges can test the flow end
 
 ## The models, validation and error analysis
 
-All numbers come from the public Notebook's 5-fold cross-validation, saved in `metrics.json`.
+All model metrics come from the public Notebook's 5-fold cross-validation, saved in `metrics.json`.
 
 **PawPularity Vision** — EfficientNet-B0, one head for the score (MSE) and one for the 12 flags (BCE), trained
-multi-task on **9,885** labelled PawPularity photos with a 5-fold stratified split. Out-of-fold
+multi-task on **9,912** labelled PawPularity photos with a 5-fold stratified split. Out-of-fold
 **RMSE {{PAW_RMSE}}**, MAE {{PAW_MAE}}, R² {{PAW_R2}}, mean flag average precision {{PAW_MAP}}. Baselines: mean
 predictor RMSE {{PAW_MEAN_RMSE}}; handcrafted colour/sharpness/edge features with ridge RMSE {{PAW_RIDGE_RMSE}}
 and HistGradientBoosting RMSE {{PAW_HGB_RMSE}} (3,000-image subset); a composition-flag oracle RMSE
 {{PAW_ORACLE_RMSE}} — showing the raw image, not just metadata, carries the signal. Error analysis covers
-score-decile residuals, worst cases and per-flag AP. The Notebook exports the best-fold ONNX, checks parity with
-PyTorch (**max |Δscore| = {{PAW_PARITY}}**) and produces an int8 variant for size comparison. Honest limits:
+score-decile residuals, worst cases and per-flag AP. The Notebook exports the best-fold ONNX; a PyTorch re-check
+of that export gives **max |Δscore| = {{PAW_PARITY}}**, and the cell also produces an int8 variant for size
+comparison. Honest limits:
 PawPularity is page-view-derived and historical; the 12 flags are descriptive annotations that are only weakly
 correlated with the score in this starter data (|r| ≤ 0.03), so the coaching tips are expert-informed heuristics,
 not causal claims.
@@ -72,7 +73,7 @@ not causal claims.
 {{ADOPT_FULL_QWK}}**; ablations: tabular only {{ADOPT_TAB_QWK}}, + photo features {{ADOPT_TAB_PHOTO_QWK}},
 + description text {{ADOPT_TAB_TEXT_QWK}}. Baselines: majority {{ADOPT_MAJ_QWK}}; logistic regression on one-hot
 tabular {{ADOPT_LOG_QWK}}. The browser ships a 21-feature MLP (profile fields + photo score/flags) with OOF
-**QWK {{ADOPT_COMPACT_QWK}}**, exported to ONNX and parity-checked ({{ADOPT_PARITY}}). The Notebook reports both
+**QWK {{ADOPT_COMPACT_QWK}}**, exported to ONNX and parity-checked (**max |Δ| = {{ADOPT_PARITY}}**). The Notebook reports both
 so the trade-off is visible; we use these predictions correlationally, not causally.
 
 **BoopGuard** — account-level LightGBM + deployable MLP on 25 behavioural features (velocity, device/IP sharing,

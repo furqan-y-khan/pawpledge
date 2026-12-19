@@ -28,7 +28,7 @@ data-science backbone of the live demo and contains everything needed to reprodu
 
 | Model | What it does in the product | Data | Validation |
 |---|---|---|---|
-| **PawPularity Vision** | 0–100 photo-appeal score + 12 composition flags + coaching tips + shareable PawCard | 9,885 labelled PetFinder photos | 5-fold CV RMSE, flag AP/AUC, error analysis |
+| **PawPularity Vision** | 0–100 photo-appeal score + 12 composition flags + coaching tips + shareable PawCard | 9,912 labelled PetFinder photos | 5-fold CV RMSE, flag AP/AUC, error analysis |
 | **Adoption Forecaster** | Adoption-pace forecast + ML Spotlight Picker for rescue pets | 14,993 starter profiles + photo features | 5-fold QWK, baselines, ablations |
 | **BoopGuard** | Abuse-risk score that protects capped sponsor Boop Pools | Documented **synthetic** event logs | Held-out-account ROC-AUC / PR-AUC |
 
@@ -117,33 +117,41 @@ print("lightgbm:", lgb.__version__, "| onnxruntime:", ort.__version__)
 
 
 def find_dirs():
-    # Locate the attached PawPularity dataset and the competition adoption data.
+    # Prefer the official competition starter data so runs are deterministic (same 9,912 photos every time).
     paw = None
-    for p in glob.glob("/kaggle/input/**/train.csv", recursive=True):
-        d = Path(p).parent
-        try:
-            cols = pd.read_csv(p, nrows=1).columns
-        except Exception:
-            continue
-        if "Pawpularity" in cols and (d / "train").is_dir():
-            paw = d
-            break
+    pref = Path("/kaggle/input/competitions/petfinder-ai-fur-good/petfinder-pawpularity-score")
+    if (pref / "train.csv").is_file() and (pref / "train").is_dir():
+        paw = pref
+    if paw is None:
+        for p in glob.glob("/kaggle/input/**/train.csv", recursive=True):
+            d = Path(p).parent
+            try:
+                cols = pd.read_csv(p, nrows=1).columns
+            except Exception:
+                continue
+            if "Pawpularity" in cols and (d / "train").is_dir():
+                paw = d
+                break
     adopt = None
-    for p in glob.glob("/kaggle/input/**/train/train.csv", recursive=True):
-        try:
-            cols = pd.read_csv(p, nrows=1).columns
-        except Exception:
-            continue
-        if "PetID" in cols and "AdoptionSpeed" in cols:
-            adopt = Path(p).parent.parent
-            break
+    apref = Path("/kaggle/input/competitions/petfinder-ai-fur-good/petfinder-adoption-prediction")
+    if (apref / "train" / "train.csv").is_file():
+        adopt = apref
+    if adopt is None:
+        for p in glob.glob("/kaggle/input/**/train/train.csv", recursive=True):
+            try:
+                cols = pd.read_csv(p, nrows=1).columns
+            except Exception:
+                continue
+            if "PetID" in cols and "AdoptionSpeed" in cols:
+                adopt = Path(p).parent.parent
+                break
     return paw, adopt
 
 
 PAW_DIR, ADOPT_DIR = find_dirs()
 print("PAW_DIR:", PAW_DIR)
 print("ADOPT_DIR:", ADOPT_DIR)
-assert PAW_DIR is not None, "Attach the Pawpularity dataset (schulta/petfinder-pawpularity-score-clean)"
+assert PAW_DIR is not None, "Attach the petfinder-ai-fur-good competition data (contains the Pawpularity starter set)"
 assert ADOPT_DIR is not None, "Attach the petfinder-ai-fur-good competition data"
 """)
 
@@ -153,9 +161,9 @@ md(r"""
 
 **Starter data used (both are PetFinder.my Kaggle starter datasets explicitly allowed by the competition):**
 
-1. **Pawpularity Contest** — 9,885 pet photos, each with a page-view-derived Pawpularity score and 12 binary
+1. **Pawpularity starter set** — 9,912 pet photos, each with a page-view-derived Pawpularity score and 12 binary
    photo-composition flags (Subject Focus, Eyes, Face, Near, Action, Accessory, Group, Collage, Human,
-   Occlusion, Info, Blur). The "clean" mirror we attach has already removed duplicates.
+   Occlusion, Info, Blur). This is the official copy shipped with the competition input.
 2. **PetFinder.my Adoption Prediction** — 14,993 pet profiles (tabular attributes, free-text descriptions,
    photos, and the 5-level AdoptionSpeed label: 0 = same day, 1 = 1–7 days, 2 = 8–30 days, 3 = 31–90 days,
    4 = 100+ days / not adopted).
@@ -205,10 +213,10 @@ md(r"""
 gives pet lovers a reason to share and boop, gives owners and rescuers concrete coaching tips, and gives the
 Spotlight Picker a signal for which rescue pets deserve attention.
 
-**Design.** One EfficientNet-B0 with a 13-output head trained multi-task on all 9,885 labelled photos:
+**Design.** One EfficientNet-B0 with a 13-output head trained multi-task on all 9,912 labelled photos:
 
 - output 0 → PawScore (normalised score, trained with MSE; reported in 0–100 units),
-- outputs 1–12 → sigmoid probabilities for each composition flag (BCE loss, weight 0.5).
+- outputs 1–12 → sigmoid probabilities for each composition flag (BCE loss, weight 0.1).
 
 At inference time the raw photo is the only input — flags are *predicted*, not required. That is what makes the
 model usable on a fresh upload in the browser. The 12 flags exist in the starter CSV as binary annotations; we
@@ -321,7 +329,7 @@ paw_baselines["ridge_flags_oracle"] = {"rmse": float(np.sqrt(mean_squared_error(
                                        "mae": float(mean_absolute_error(y_paw, oof))}
 
 # 3) handcrafted image statistics (colour, sharpness, brightness, edge energy).
-#    CPU-bound reading of 9,885 images is slow on a notebook VM, so this baseline uses a random 3,000-image
+    #    CPU-bound reading of 9,912 images is slow on a notebook VM, so this baseline uses a random 3,000-image
 #    subset (same folds logic) — clearly labelled as a subset baseline.
 from concurrent.futures import ThreadPoolExecutor
 
@@ -542,8 +550,8 @@ paw_parity = {"score_max_abs_diff": None, "flags_max_abs_diff": None}
 try:
     with torch.no_grad():
         pt_out = check_model(x)  # CPU parity check (avoids mixed fp16/fp32 device issues)
-    pt_score = (pt_out[0].float() * 100).numpy()
-    pt_flags = torch.sigmoid(pt_out[1]).float().numpy()
+    pt_score = (pt_out[:, 0:1].float() * 100).numpy()
+    pt_flags = torch.sigmoid(pt_out[:, 1:13]).float().numpy()
     ox_score, ox_flags = sess.run(None, {"input": x.numpy()})
     paw_parity = {"score_max_abs_diff": float(np.abs(pt_score - ox_score).max()),
                   "flags_max_abs_diff": float(np.abs(pt_flags - ox_flags).max())}
@@ -1272,7 +1280,7 @@ md(r"""
 ## Summary
 
 - **PawPularity Vision** turns a fresh photo into a PawScore, 12 coached composition flags and a shareable card —
-  trained multi-task on 9,885 labelled photos with honest baselines and error analysis.
+  trained multi-task on 9,912 labelled photos with honest baselines and error analysis.
 - **Adoption Forecaster** predicts adoption pace on 14,993 profiles, with ablations showing what photo features
   and text add; its compact 21-feature MLP runs in the browser for the Adoption outlook card.
 - **BoopGuard** scores synthetic account behaviour to protect capped sponsor pools, with a clearly-labelled

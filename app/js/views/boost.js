@@ -249,7 +249,7 @@ function paintAnalyzer() {
           <span class="chip line">~6 MB model, cached</span>
         </div>
         <div class="stack" style="gap:12px">
-          <div class="flex" style="align-items:flex-start"><span class="inline-icon">🎯</span><div><strong>PawScore 0–100</strong><br><span class="small muted">A photo-appeal estimate trained on 9,885 labelled PetFinder photos. A typical photo scores about 38.</span></div></div>
+          <div class="flex" style="align-items:flex-start"><span class="inline-icon">🎯</span><div><strong>PawScore 0–100</strong><br><span class="small muted">A photo-appeal estimate trained on 9,912 labelled PetFinder photos. A typical photo scores about 38.</span></div></div>
           <div class="flex" style="align-items:flex-start"><span class="inline-icon">🔍</span><div><strong>12 composition flags</strong><br><span class="small muted">Focus, eyes, face, blur, clutter and more — each with a fix tip.</span></div></div>
           <div class="flex" style="align-items:flex-start"><span class="inline-icon">🏠</span><div><strong>Adoption outlook</strong><br><span class="small muted">Trained on 14,993 starter profiles; see expected adoption pace after the photo scan.</span></div></div>
           <div class="flex" style="align-items:flex-start"><span class="inline-icon">🐶</span><div><strong>Pet check</strong><br><span class="small muted">A lightweight ImageNet model spots cats, dogs and non-pet uploads.</span></div></div>

@@ -31,8 +31,8 @@ PetFinder.my pet pages (two lines of HTML).
 4. **Shelter Studio.** A demo dashboard with the boost-priority queue, predicted pace, slow-adoption risk, CSV
    export, embed snippet and a **BoopGuard** console where judges switch between a devoted fan and a bot burst
    and watch the exported ONNX model score each account.
-5. **Premium.** Pet Parent Plus (RM9.90/mo: unlimited reports, **multi-photo best-pick**, coaching history,
-   premium cards/badges, impact report) and Shelter Pro (RM49/mo: bulk scoring, forecasts, priority queue,
+5. **Premium.** Pet Parent Plus (RM9.90/mo: unlimited reports, **multi-photo best-pick**,
+   premium cards/badges, early access to new coaching features) and Shelter Pro (RM49/mo: bulk scoring, forecasts, priority queue,
    analytics, export, widget; first 20 listings free).
 
 ## Who pays, and how the money moves
@@ -53,26 +53,27 @@ estimated fees, net-to-shelter and reference IDs so judges can test the flow end
 
 ## The models, validation and error analysis
 
-All numbers come from the public Notebook's 5-fold cross-validation, saved in `metrics.json`.
+All model metrics come from the public Notebook's 5-fold cross-validation, saved in `metrics.json`.
 
 **PawPularity Vision** — EfficientNet-B0, one head for the score (MSE) and one for the 12 flags (BCE), trained
-multi-task on **9,885** labelled PawPularity photos with a 5-fold stratified split. Out-of-fold
-**RMSE n/a**, MAE n/a, R² n/a, mean flag average precision n/a. Baselines: mean
-predictor RMSE n/a; handcrafted colour/sharpness/edge features with ridge RMSE n/a
-and HistGradientBoosting RMSE n/a (3,000-image subset); a composition-flag oracle RMSE
-n/a — showing the raw image, not just metadata, carries the signal. Error analysis covers
-score-decile residuals, worst cases and per-flag AP. The Notebook exports the best-fold ONNX, checks parity with
-PyTorch (**max |Δscore| = n/a**) and produces an int8 variant for size comparison. Honest limits:
+multi-task on **9,912** labelled PawPularity photos with a 5-fold stratified split. Out-of-fold
+**RMSE 19.76**, MAE 14.58, R² 0.079, mean flag average precision 0.696. Baselines: mean
+predictor RMSE 20.59; handcrafted colour/sharpness/edge features with ridge RMSE 20.53
+and HistGradientBoosting RMSE 20.66 (3,000-image subset); a composition-flag oracle RMSE
+20.59 — showing the raw image, not just metadata, carries the signal. Error analysis covers
+score-decile residuals, worst cases and per-flag AP. The Notebook exports the best-fold ONNX; a PyTorch re-check
+of that export gives **max |Δscore| = 5.3e-05**, and the cell also produces an int8 variant for size
+comparison. Honest limits:
 PawPularity is page-view-derived and historical; the 12 flags are descriptive annotations that are only weakly
 correlated with the score in this starter data (|r| ≤ 0.03), so the coaching tips are expert-informed heuristics,
 not causal claims.
 
 **Adoption Forecaster** — LightGBM on 14,993 profiles with 5-fold CV, quadratic weighted kappa (QWK): full model
 (tabular + handcrafted text + TF-IDF/SVD + first-photo features from the PawPularity ensemble) **QWK
-n/a**; ablations: tabular only n/a, + photo features n/a,
-+ description text n/a. Baselines: majority n/a; logistic regression on one-hot
-tabular n/a. The browser ships a 21-feature MLP (profile fields + photo score/flags) with OOF
-**QWK n/a**, exported to ONNX and parity-checked (n/a). The Notebook reports both
+0.408**; ablations: tabular only 0.393, + photo features 0.395,
++ description text 0.404. Baselines: majority 0.000; logistic regression on one-hot
+tabular 0.290. The browser ships a 21-feature MLP (profile fields + photo score/flags) with OOF
+**QWK 0.293**, exported to ONNX and parity-checked (**max |Δ| = 3.0e-08**). The Notebook reports both
 so the trade-off is visible; we use these predictions correlationally, not causally.
 
 **BoopGuard** — account-level LightGBM + deployable MLP on 25 behavioural features (velocity, device/IP sharing,
@@ -100,13 +101,13 @@ browser (~16 MB cached once).
 
 | Line | Per month at 1,000 MAU |
 |---|---|
-| Donations gross / payment fees / net to shelters | RM 0 / RM 0 / RM 0 |
-| Sponsor Boop Pools (invoiced) | RM 0 |
-| **Expected funds to shelters** | **RM 0** |
-| Premium MRR (covers platform ops) | RM 0 |
-| Operating cost (hosting + support + fees) | RM 0 |
-| **Cost per 1,000 active users** | **RM 0.00** vs **RM 0** funds raised |
-| Cost as % of funds raised | n/a% |
+| Donations gross / payment fees / net to shelters | RM 360 / RM 40 / RM 320 |
+| Sponsor Boop Pools (invoiced) | RM 500 |
+| **Expected funds to shelters** | **RM 820** |
+| Premium MRR (covers platform ops) | RM 198 |
+| Operating cost (hosting + support + fees) | RM 200 |
+| **Cost per 1,000 active users** | **RM 200.44** vs **RM 820** funds raised |
+| Cost as % of funds raised | 24.5% |
 
 Fixed hosting/support is shared as scale grows and inference stays at zero, so the margin improves. This is a
 hackathon model, not a financial forecast.

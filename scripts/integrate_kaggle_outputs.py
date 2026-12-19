@@ -55,7 +55,8 @@ def copy_merged_onnx(src, dst):
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
-    run([sys.executable, "-m", "kaggle", "kernels", "output", KERNEL, "-p", str(OUT), "--force"], env=env)
+    run([sys.executable, "-m", "kaggle", "kernels", "output", KERNEL, "-p", str(OUT), "--force",
+         "--file-pattern", r"\.(onnx|json|csv|png)$"], env=env)
 
     models_dir = APP / "models"
     fp32 = [p for p in OUT.rglob("pawpularity_best_fold*.onnx") if not p.name.endswith("_int8.onnx")]

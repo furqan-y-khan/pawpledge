@@ -3,86 +3,86 @@
   "pets": [
     {
       "id": "p01",
-      "name": "Billy",
+      "name": "Rusty",
       "species": "Dog",
       "breed": "Shih Tzu",
-      "ageMonths": 48,
-      "ageLabel": "4 years",
+      "ageMonths": 60,
+      "ageLabel": "5 years",
       "gender": "Male",
       "shelter": "Demo Rescue \u00b7 Kuala Lumpur",
       "state": "Kuala Lumpur",
       "photo": "assets/pets/p01.jpg",
-      "pawScore": 85.2,
+      "pawScore": 82.1,
       "flags": [
         {
           "key": "Subject Focus",
-          "prob": 0.0
+          "prob": 0.017
         },
         {
           "key": "Eyes",
-          "prob": 0.545
+          "prob": 0.98
         },
         {
           "key": "Face",
-          "prob": 0.998
+          "prob": 0.999
         },
         {
           "key": "Near",
-          "prob": 0.99
+          "prob": 0.892
         },
         {
           "key": "Action",
-          "prob": 0.002
+          "prob": 0.003
         },
         {
           "key": "Accessory",
-          "prob": 0.11
+          "prob": 0.07
         },
         {
           "key": "Group",
-          "prob": 0.1
+          "prob": 0.022
         },
         {
           "key": "Collage",
-          "prob": 0.008
+          "prob": 0.0
         },
         {
           "key": "Human",
-          "prob": 0.03
+          "prob": 0.122
         },
         {
           "key": "Occlusion",
-          "prob": 0.005
+          "prob": 0.034
         },
         {
           "key": "Info",
-          "prob": 0.004
+          "prob": 0.003
         },
         {
           "key": "Blur",
-          "prob": 0.083
+          "prob": 0.003
         }
       ],
       "adoptionProbs": [
-        0.0332,
-        0.2929,
-        0.2955,
-        0.1842,
-        0.1942
+        0.0219,
+        0.1731,
+        0.2347,
+        0.5031,
+        0.0672
       ],
-      "adoptionBest": 2,
-      "adoptionLabel": "8\u201330 days",
-      "slowRisk": 0.378,
-      "priority": 0.721,
+      "adoptionBest": 3,
+      "adoptionLabel": "31\u201390 days",
+      "slowRisk": 0.57,
+      "priority": 0.77,
       "priorityLabel": "High",
-      "blurb": "Billy is a mixed shih tzu..He's sorta like a little adorable teddy bear..He's a fearless little thing..He's not afraid to go up to other dogs bcoz he's friendly that way.\u2026",
+      "blurb": "Hello again all. Just writing to tell you that i have finally found my FOREVER HOME !!! I can't believe what a lucky boy I am. I now live with a lovely girl called Nicole\u2026",
       "tips": [
         "Eyes",
         "Face",
         "Near"
       ],
-      "boopsBase": 139,
-      "raisedBase": 356,
+      "boopsBase": 108,
+      "raisedBase": 283,
       "demoSample": true
     },
     {
@@ -96,196 +96,27 @@
       "shelter": "Demo Rescue \u00b7 Kuala Lumpur",
       "state": "Kuala Lumpur",
       "photo": "assets/pets/p02.jpg",
-      "pawScore": 37.7,
-      "flags": [
-        {
-          "key": "Subject Focus",
-          "prob": 0.051
-        },
-        {
-          "key": "Eyes",
-          "prob": 1.0
-        },
-        {
-          "key": "Face",
-          "prob": 1.0
-        },
-        {
-          "key": "Near",
-          "prob": 0.977
-        },
-        {
-          "key": "Action",
-          "prob": 0.001
-        },
-        {
-          "key": "Accessory",
-          "prob": 0.01
-        },
-        {
-          "key": "Group",
-          "prob": 0.931
-        },
-        {
-          "key": "Collage",
-          "prob": 0.001
-        },
-        {
-          "key": "Human",
-          "prob": 0.002
-        },
-        {
-          "key": "Occlusion",
-          "prob": 0.002
-        },
-        {
-          "key": "Info",
-          "prob": 0.001
-        },
-        {
-          "key": "Blur",
-          "prob": 0.0
-        }
-      ],
-      "adoptionProbs": [
-        0.0216,
-        0.0256,
-        0.0499,
-        0.2033,
-        0.6996
-      ],
-      "adoptionBest": 4,
-      "adoptionLabel": "100+ days / not adopted",
-      "slowRisk": 0.903,
-      "priority": 0.685,
-      "priorityLabel": "High",
-      "blurb": "Millie & Milo are adorable siblings who have growing up together and are very affectionate, loving and playful. I would prefer they be adopted together. Millie is a vocal\u2026",
-      "tips": [
-        "Eyes",
-        "Face",
-        "Near",
-        "Group"
-      ],
-      "boopsBase": 65,
-      "raisedBase": 196,
-      "demoSample": true
-    },
-    {
-      "id": "p03",
-      "name": "Toby",
-      "species": "Cat",
-      "breed": "Persian",
-      "ageMonths": 15,
-      "ageLabel": "15 months",
-      "gender": "Male",
-      "shelter": "Demo Rescue \u00b7 Selangor",
-      "state": "Selangor",
-      "photo": "assets/pets/p03.jpg",
       "pawScore": 44.7,
       "flags": [
         {
           "key": "Subject Focus",
-          "prob": 0.001
+          "prob": 0.03
         },
         {
           "key": "Eyes",
-          "prob": 0.969
+          "prob": 1.0
         },
         {
           "key": "Face",
-          "prob": 0.995
+          "prob": 1.0
         },
         {
           "key": "Near",
-          "prob": 0.999
+          "prob": 0.998
         },
         {
           "key": "Action",
-          "prob": 0.001
-        },
-        {
-          "key": "Accessory",
-          "prob": 0.003
-        },
-        {
-          "key": "Group",
-          "prob": 0.01
-        },
-        {
-          "key": "Collage",
           "prob": 0.0
-        },
-        {
-          "key": "Human",
-          "prob": 0.011
-        },
-        {
-          "key": "Occlusion",
-          "prob": 0.272
-        },
-        {
-          "key": "Info",
-          "prob": 0.001
-        },
-        {
-          "key": "Blur",
-          "prob": 0.004
-        }
-      ],
-      "adoptionProbs": [
-        0.0325,
-        0.2652,
-        0.2018,
-        0.1514,
-        0.3491
-      ],
-      "adoptionBest": 4,
-      "adoptionLabel": "100+ days / not adopted",
-      "slowRisk": 0.5,
-      "priority": 0.571,
-      "priorityLabel": "Medium",
-      "blurb": "Toby is a beautiful male cat for free adoption. He needs a new loving home.",
-      "tips": [
-        "Eyes",
-        "Face",
-        "Near"
-      ],
-      "boopsBase": 139,
-      "raisedBase": 389,
-      "demoSample": true
-    },
-    {
-      "id": "p04",
-      "name": "Milo",
-      "species": "Dog",
-      "breed": "Mixed Breed",
-      "ageMonths": 16,
-      "ageLabel": "16 months",
-      "gender": "Mixed",
-      "shelter": "Demo Rescue \u00b7 Pulau Pinang",
-      "state": "Pulau Pinang",
-      "photo": "assets/pets/p04.jpg",
-      "pawScore": 32.2,
-      "flags": [
-        {
-          "key": "Subject Focus",
-          "prob": 0.001
-        },
-        {
-          "key": "Eyes",
-          "prob": 0.731
-        },
-        {
-          "key": "Face",
-          "prob": 0.973
-        },
-        {
-          "key": "Near",
-          "prob": 0.076
-        },
-        {
-          "key": "Action",
-          "prob": 0.009
         },
         {
           "key": "Accessory",
@@ -293,175 +124,91 @@
         },
         {
           "key": "Group",
-          "prob": 0.732
+          "prob": 0.413
         },
         {
           "key": "Collage",
-          "prob": 0.002
+          "prob": 0.001
         },
         {
           "key": "Human",
-          "prob": 0.004
+          "prob": 0.001
         },
         {
           "key": "Occlusion",
-          "prob": 0.018
-        },
-        {
-          "key": "Info",
-          "prob": 0.003
-        },
-        {
-          "key": "Blur",
-          "prob": 0.013
-        }
-      ],
-      "adoptionProbs": [
-        0.0125,
-        0.0902,
-        0.1931,
-        0.0912,
-        0.613
-      ],
-      "adoptionBest": 4,
-      "adoptionLabel": "100+ days / not adopted",
-      "slowRisk": 0.704,
-      "priority": 0.571,
-      "priorityLabel": "Medium",
-      "blurb": "I am not willing to give up to feed them. but i was complaint by neighbor and them complaint to MPSP,and MPSP was warning me and only allow me to feed only 2. Even i am v\u2026",
-      "tips": [
-        "Eyes",
-        "Face",
-        "Group"
-      ],
-      "boopsBase": 87,
-      "raisedBase": 252,
-      "demoSample": true
-    },
-    {
-      "id": "p05",
-      "name": "Rottweiler",
-      "species": "Dog",
-      "breed": "Rottweiler",
-      "ageMonths": 2,
-      "ageLabel": "2 months",
-      "gender": "Female",
-      "shelter": "Demo Rescue \u00b7 Selangor",
-      "state": "Selangor",
-      "photo": "assets/pets/p05.jpg",
-      "pawScore": 50.8,
-      "flags": [
-        {
-          "key": "Subject Focus",
-          "prob": 0.003
-        },
-        {
-          "key": "Eyes",
-          "prob": 0.849
-        },
-        {
-          "key": "Face",
-          "prob": 0.996
-        },
-        {
-          "key": "Near",
-          "prob": 0.986
-        },
-        {
-          "key": "Action",
-          "prob": 0.002
-        },
-        {
-          "key": "Accessory",
-          "prob": 0.002
-        },
-        {
-          "key": "Group",
-          "prob": 0.002
-        },
-        {
-          "key": "Collage",
           "prob": 0.0
         },
         {
-          "key": "Human",
-          "prob": 0.002
-        },
-        {
-          "key": "Occlusion",
-          "prob": 0.003
-        },
-        {
           "key": "Info",
-          "prob": 0.02
+          "prob": 0.001
         },
         {
           "key": "Blur",
-          "prob": 0.028
+          "prob": 0.0
         }
       ],
       "adoptionProbs": [
-        0.0301,
-        0.3151,
-        0.3262,
-        0.1958,
-        0.1328
+        0.027,
+        0.0639,
+        0.1672,
+        0.3417,
+        0.4001
       ],
-      "adoptionBest": 2,
-      "adoptionLabel": "8\u201330 days",
-      "slowRisk": 0.329,
-      "priority": 0.519,
-      "priorityLabel": "Medium",
-      "blurb": "I post on behalf of a neighbour across the street. If interested please sms or call the number above.",
+      "adoptionBest": 4,
+      "adoptionLabel": "100+ days / long stay",
+      "slowRisk": 0.742,
+      "priority": 0.684,
+      "priorityLabel": "High",
+      "blurb": "Millie & Milo are adorable siblings who have growing up together and are very affectionate, loving and playful. I would prefer they be adopted together. Millie is a vocal\u2026",
       "tips": [
         "Eyes",
         "Face",
         "Near"
       ],
-      "boopsBase": 157,
-      "raisedBase": 435,
+      "boopsBase": 91,
+      "raisedBase": 258,
       "demoSample": true
     },
     {
-      "id": "p06",
-      "name": "Arnie",
+      "id": "p03",
+      "name": "Jingle",
       "species": "Cat",
-      "breed": "Domestic Short Hair",
+      "breed": "Domestic Medium Hair",
       "ageMonths": 3,
       "ageLabel": "3 months",
       "gender": "Male",
       "shelter": "Demo Rescue \u00b7 Kuala Lumpur",
       "state": "Kuala Lumpur",
-      "photo": "assets/pets/p06.jpg",
-      "pawScore": 25.9,
+      "photo": "assets/pets/p03.jpg",
+      "pawScore": 37.4,
       "flags": [
         {
           "key": "Subject Focus",
-          "prob": 0.094
+          "prob": 0.012
         },
         {
           "key": "Eyes",
-          "prob": 0.146
+          "prob": 1.0
         },
         {
           "key": "Face",
-          "prob": 0.888
+          "prob": 1.0
         },
         {
           "key": "Near",
-          "prob": 0.994
+          "prob": 1.0
         },
         {
           "key": "Action",
-          "prob": 0.033
+          "prob": 0.001
         },
         {
           "key": "Accessory",
-          "prob": 0.006
+          "prob": 0.045
         },
         {
           "key": "Group",
-          "prob": 0.029
+          "prob": 0.004
         },
         {
           "key": "Collage",
@@ -473,50 +220,301 @@
         },
         {
           "key": "Occlusion",
-          "prob": 0.002
+          "prob": 0.001
         },
         {
           "key": "Info",
-          "prob": 0.007
+          "prob": 0.001
         },
         {
           "key": "Blur",
-          "prob": 0.096
+          "prob": 0.001
         }
       ],
       "adoptionProbs": [
-        0.0454,
-        0.1871,
-        0.1034,
-        0.6195,
-        0.0445
+        0.0668,
+        0.1365,
+        0.1506,
+        0.1389,
+        0.5072
       ],
-      "adoptionBest": 3,
-      "adoptionLabel": "31\u201390 days",
-      "slowRisk": 0.664,
-      "priority": 0.519,
+      "adoptionBest": 4,
+      "adoptionLabel": "100+ days / long stay",
+      "slowRisk": 0.646,
+      "priority": 0.584,
       "priorityLabel": "Medium",
-      "blurb": "Arnie is a special needs kitten. He is adorable and alert but he has issues with his ability to balance during quick movement due to a mental disability. He must be kept \u2026",
+      "blurb": "A Kittens looking for forever home! Adoption fee: Free Spaying deposit: RM (fully refundable) A neutering deposit of RM needed for adoption. Once neutering was done and p\u2026",
       "tips": [
+        "Eyes",
         "Face",
         "Near"
       ],
-      "boopsBase": 113,
-      "raisedBase": 247,
+      "boopsBase": 116,
+      "raisedBase": 334,
+      "demoSample": true
+    },
+    {
+      "id": "p04",
+      "name": "Milo",
+      "species": "Dog",
+      "breed": "Golden Retriever",
+      "ageMonths": 22,
+      "ageLabel": "22 months",
+      "gender": "Female",
+      "shelter": "Demo Rescue \u00b7 Selangor",
+      "state": "Selangor",
+      "photo": "assets/pets/p04.jpg",
+      "pawScore": 39.8,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.0
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.991
+        },
+        {
+          "key": "Face",
+          "prob": 1.0
+        },
+        {
+          "key": "Near",
+          "prob": 0.999
+        },
+        {
+          "key": "Action",
+          "prob": 0.003
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.003
+        },
+        {
+          "key": "Group",
+          "prob": 0.021
+        },
+        {
+          "key": "Collage",
+          "prob": 0.0
+        },
+        {
+          "key": "Human",
+          "prob": 0.0
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.0
+        },
+        {
+          "key": "Info",
+          "prob": 0.0
+        },
+        {
+          "key": "Blur",
+          "prob": 0.007
+        }
+      ],
+      "adoptionProbs": [
+        0.0395,
+        0.1724,
+        0.198,
+        0.1897,
+        0.4004
+      ],
+      "adoptionBest": 4,
+      "adoptionLabel": "100+ days / long stay",
+      "slowRisk": 0.59,
+      "priority": 0.584,
+      "priorityLabel": "Medium",
+      "blurb": "i am the owner for this dog and i am looking for someone to adopt this dog. I am often out as I am an ahtelete, goes for training and outstation always.. ...futher, we ha\u2026",
+      "tips": [
+        "Eyes",
+        "Face",
+        "Near"
+      ],
+      "boopsBase": 105,
+      "raisedBase": 295,
+      "demoSample": true
+    },
+    {
+      "id": "p05",
+      "name": "Coco",
+      "species": "Dog",
+      "breed": "Mixed Breed",
+      "ageMonths": 2,
+      "ageLabel": "2 months",
+      "gender": "Male",
+      "shelter": "Demo Rescue \u00b7 Selangor",
+      "state": "Selangor",
+      "photo": "assets/pets/p05.jpg",
+      "pawScore": 34.6,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.001
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.335
+        },
+        {
+          "key": "Face",
+          "prob": 0.968
+        },
+        {
+          "key": "Near",
+          "prob": 0.047
+        },
+        {
+          "key": "Action",
+          "prob": 0.002
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.008
+        },
+        {
+          "key": "Group",
+          "prob": 0.044
+        },
+        {
+          "key": "Collage",
+          "prob": 0.001
+        },
+        {
+          "key": "Human",
+          "prob": 0.001
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.0
+        },
+        {
+          "key": "Info",
+          "prob": 0.004
+        },
+        {
+          "key": "Blur",
+          "prob": 0.059
+        }
+      ],
+      "adoptionProbs": [
+        0.0175,
+        0.156,
+        0.265,
+        0.1745,
+        0.3869
+      ],
+      "adoptionBest": 4,
+      "adoptionLabel": "100+ days / long stay",
+      "slowRisk": 0.561,
+      "priority": 0.546,
+      "priorityLabel": "Medium",
+      "blurb": "Puppy found at my taman, believed was abandoned by the owner. Anyone willing to give him a forever home pls contact me. Location at bdr sg long, kajang.",
+      "tips": [
+        "Face"
+      ],
+      "boopsBase": 120,
+      "raisedBase": 346,
+      "demoSample": true
+    },
+    {
+      "id": "p06",
+      "name": "Feema",
+      "species": "Cat",
+      "breed": "Domestic Short Hair",
+      "ageMonths": 2,
+      "ageLabel": "2 months",
+      "gender": "Female",
+      "shelter": "Demo Rescue \u00b7 Selangor",
+      "state": "Selangor",
+      "photo": "assets/pets/p06.jpg",
+      "pawScore": 38.3,
+      "flags": [
+        {
+          "key": "Subject Focus",
+          "prob": 0.002
+        },
+        {
+          "key": "Eyes",
+          "prob": 0.804
+        },
+        {
+          "key": "Face",
+          "prob": 0.943
+        },
+        {
+          "key": "Near",
+          "prob": 0.605
+        },
+        {
+          "key": "Action",
+          "prob": 0.003
+        },
+        {
+          "key": "Accessory",
+          "prob": 0.206
+        },
+        {
+          "key": "Group",
+          "prob": 0.344
+        },
+        {
+          "key": "Collage",
+          "prob": 0.003
+        },
+        {
+          "key": "Human",
+          "prob": 0.012
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.042
+        },
+        {
+          "key": "Info",
+          "prob": 0.01
+        },
+        {
+          "key": "Blur",
+          "prob": 0.001
+        }
+      ],
+      "adoptionProbs": [
+        0.0665,
+        0.1993,
+        0.1963,
+        0.0976,
+        0.4404
+      ],
+      "adoptionBest": 4,
+      "adoptionLabel": "100+ days / long stay",
+      "slowRisk": 0.538,
+      "priority": 0.544,
+      "priorityLabel": "Medium",
+      "blurb": "Lost kitten was found seeking home asap",
+      "tips": [
+        "Eyes",
+        "Face",
+        "Near"
+      ],
+      "boopsBase": 133,
+      "raisedBase": 295,
       "demoSample": true
     },
     {
       "id": "p07",
-      "name": "Bingo",
-      "species": "Dog",
-      "breed": "Mixed Breed",
-      "ageMonths": 3,
-      "ageLabel": "3 months",
+      "name": "Kenzo",
+      "species": "Cat",
+      "breed": "Siamese",
+      "ageMonths": 6,
+      "ageLabel": "6 months",
       "gender": "Male",
-      "shelter": "Demo Rescue \u00b7 Pulau Pinang",
-      "state": "Pulau Pinang",
+      "shelter": "Demo Rescue \u00b7 Selangor",
+      "state": "Selangor",
       "photo": "assets/pets/p07.jpg",
-      "pawScore": 27.9,
+      "pawScore": 36.5,
       "flags": [
         {
           "key": "Subject Focus",
@@ -524,153 +522,153 @@
         },
         {
           "key": "Eyes",
-          "prob": 0.925
+          "prob": 0.879
         },
         {
           "key": "Face",
-          "prob": 0.996
+          "prob": 0.999
         },
         {
           "key": "Near",
-          "prob": 0.992
+          "prob": 0.976
         },
         {
           "key": "Action",
-          "prob": 0.002
+          "prob": 0.001
         },
         {
           "key": "Accessory",
-          "prob": 0.003
+          "prob": 0.014
         },
         {
           "key": "Group",
-          "prob": 0.007
+          "prob": 0.023
         },
         {
           "key": "Collage",
-          "prob": 0.002
-        },
-        {
-          "key": "Human",
-          "prob": 0.002
-        },
-        {
-          "key": "Occlusion",
-          "prob": 0.089
-        },
-        {
-          "key": "Info",
           "prob": 0.0
         },
         {
+          "key": "Human",
+          "prob": 0.0
+        },
+        {
+          "key": "Occlusion",
+          "prob": 0.003
+        },
+        {
+          "key": "Info",
+          "prob": 0.001
+        },
+        {
           "key": "Blur",
-          "prob": 0.012
+          "prob": 0.12
         }
       ],
       "adoptionProbs": [
-        0.023,
-        0.1968,
-        0.3538,
-        0.2477,
-        0.1787
+        0.0447,
+        0.2848,
+        0.2463,
+        0.2174,
+        0.2068
       ],
-      "adoptionBest": 2,
-      "adoptionLabel": "8\u201330 days",
-      "slowRisk": 0.426,
-      "priority": 0.45,
+      "adoptionBest": 1,
+      "adoptionLabel": "1\u20137 days",
+      "slowRisk": 0.424,
+      "priority": 0.502,
       "priorityLabel": "Medium",
-      "blurb": "Bingo is looking for a forever home, he is tame, active, playful and love belly rub. Location: Penang This adoption is open for serious adopter only. Thanks.",
+      "blurb": "Male Kitten, 6 months old. Very healthy .. He's got the a perfect tail... If you would like to adopt kenzo plz call or sms me A.S.A.P",
       "tips": [
         "Eyes",
         "Face",
         "Near"
       ],
-      "boopsBase": 131,
-      "raisedBase": 377,
+      "boopsBase": 132,
+      "raisedBase": 378,
       "demoSample": true
     },
     {
       "id": "p08",
-      "name": "Coco",
-      "species": "Cat",
-      "breed": "Domestic Medium Hair",
-      "ageMonths": 4,
-      "ageLabel": "4 months",
+      "name": "Kit Kat",
+      "species": "Dog",
+      "breed": "Mixed Breed",
+      "ageMonths": 2,
+      "ageLabel": "2 months",
       "gender": "Male",
       "shelter": "Demo Rescue \u00b7 Selangor",
       "state": "Selangor",
       "photo": "assets/pets/p08.jpg",
-      "pawScore": 33.1,
+      "pawScore": 50.5,
       "flags": [
         {
           "key": "Subject Focus",
-          "prob": 0.002
+          "prob": 0.051
         },
         {
           "key": "Eyes",
-          "prob": 0.999
+          "prob": 0.998
         },
         {
           "key": "Face",
-          "prob": 1.0
+          "prob": 0.999
         },
         {
           "key": "Near",
-          "prob": 1.0
+          "prob": 0.999
         },
         {
           "key": "Action",
-          "prob": 0.0
+          "prob": 0.001
         },
         {
           "key": "Accessory",
-          "prob": 0.003
+          "prob": 0.007
         },
         {
           "key": "Group",
-          "prob": 0.006
+          "prob": 0.008
         },
         {
           "key": "Collage",
-          "prob": 0.018
+          "prob": 0.0
         },
         {
           "key": "Human",
-          "prob": 0.017
+          "prob": 0.0
         },
         {
           "key": "Occlusion",
-          "prob": 0.013
+          "prob": 0.005
         },
         {
           "key": "Info",
-          "prob": 0.272
+          "prob": 0.001
         },
         {
           "key": "Blur",
-          "prob": 0.001
+          "prob": 0.0
         }
       ],
       "adoptionProbs": [
-        0.0308,
-        0.2842,
-        0.321,
-        0.312,
-        0.0519
+        0.0185,
+        0.2729,
+        0.3922,
+        0.2685,
+        0.048
       ],
       "adoptionBest": 2,
       "adoptionLabel": "8\u201330 days",
-      "slowRisk": 0.364,
-      "priority": 0.449,
+      "slowRisk": 0.316,
+      "priority": 0.502,
       "priorityLabel": "Medium",
-      "blurb": "We have tried looking for his owner by putting posters in the neighbourhood, here and checking around. But no one has come to claim him :( He is really loving, sweet and \u2026",
+      "blurb": "I am adorable, I am a definite cutie pie, I am loving, I am your forever friend... I love cuddling, I can do lots of kisses and I enjoy being patting. I love human, kids,\u2026",
       "tips": [
         "Eyes",
         "Face",
         "Near"
       ],
-      "boopsBase": 151,
-      "raisedBase": 441,
+      "boopsBase": 159,
+      "raisedBase": 459,
       "demoSample": true
     }
   ]

@@ -9,7 +9,7 @@
   "enable_tpu": false,
   "enable_internet": true,
   "machine_shape": "",
-  "dataset_sources": ["schulta/petfinder-pawpularity-score-clean"],
+  "dataset_sources": [],
   "competition_sources": ["petfinder-ai-fur-good"],
   "kernel_sources": [],
   "model_sources": []

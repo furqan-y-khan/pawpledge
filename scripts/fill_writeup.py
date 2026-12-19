@@ -15,6 +15,13 @@ def f(x, d=2):
     return "n/a" if x is None else f"{float(x):.{d}f}"
 
 
+def fpar(x):
+    if x is None:
+        return "n/a"
+    x = float(x)
+    return f"{x:.1e}" if abs(x) < 1e-3 else f"{x:.6f}"
+
+
 paw = m["pawpularity"]
 bl = paw.get("baselines", {})
 ad = m["adoption"]
@@ -32,7 +39,10 @@ repl = {
     "{{PAW_RIDGE_RMSE}}": f((bl.get("ridge_handcrafted") or {}).get("rmse")),
     "{{PAW_HGB_RMSE}}": f((bl.get("hgb_handcrafted") or {}).get("rmse")),
     "{{PAW_ORACLE_RMSE}}": f((bl.get("ridge_flags_oracle") or {}).get("rmse")),
-    "{{PAW_PARITY}}": f((paw.get("onnx_parity") or {}).get("score_max_abs_diff"), 5),
+    "{{PAW_PARITY}}": fpar(
+        (paw.get("onnx_parity") or {}).get("score_max_abs_diff")
+        or ((m.get("local_verification") or {}).get("pawpularity_onnx_parity") or {}).get("score_max_abs_diff")
+    ),
     "{{ADOPT_FULL_QWK}}": f((ad.get("full") or {}).get("qwk"), 3),
     "{{ADOPT_TAB_QWK}}": f((ad.get("ablations") or {}).get("tabular_only"), 3),
     "{{ADOPT_TAB_PHOTO_QWK}}": f((ad.get("ablations") or {}).get("tabular_photo"), 3),
@@ -40,7 +50,7 @@ repl = {
     "{{ADOPT_MAJ_QWK}}": f((ad.get("baseline") or {}).get("majority_qwk"), 3),
     "{{ADOPT_LOG_QWK}}": f((ad.get("baseline") or {}).get("logistic_qwk"), 3),
     "{{ADOPT_COMPACT_QWK}}": f((ad.get("compact") or {}).get("qwk"), 3),
-    "{{ADOPT_PARITY}}": f((ad.get("onnx_parity") or {}).get("max_abs_diff"), 6),
+    "{{ADOPT_PARITY}}": fpar((ad.get("onnx_parity") or {}).get("max_abs_diff")),
     "{{BOOP_AUC}}": f(bg.get("roc_auc"), 3),
     "{{BOOP_AP}}": f(bg.get("pr_auc"), 3),
     "{{BOOP_F1}}": f(bg.get("best_f1"), 3),
@@ -67,6 +77,10 @@ for k, v in repl.items():
 left = re.findall(r"\{\{[A-Z0-9_]+\}\}", text)
 out = ROOT / "docs" / "writeup_final.md"
 out.write_text(text, encoding="utf-8")
+# body-only file for pasting into the Kaggle Writeup form (title/subtitle go in their own fields)
+lines = text.splitlines()
+body_start = next((i for i, ln in enumerate(lines) if ln.startswith("**Live demo:**")), 0)
+(ROOT / "docs" / "writeup_body.md").write_text("\n".join(lines[body_start:]), encoding="utf-8")
 # rough word count: strip markdown tables/pipes/urls
 words = re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-\./%]*", text)
 print("wrote", out, "words:", len(words), "unfilled tokens:", sorted(set(left)))

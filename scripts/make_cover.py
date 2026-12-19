@@ -1,5 +1,6 @@
 """Render a 1200x630 media-gallery cover for the PawPledge Writeup."""
 import asyncio
+import json
 from pathlib import Path
 
 from playwright.async_api import async_playwright
@@ -8,6 +9,10 @@ ROOT = Path(r"C:\Users\furka\Desktop\Kaggle\selfchoosekaggle")
 OUT = ROOT / "docs" / "media"
 OUT.mkdir(parents=True, exist_ok=True)
 APP = ROOT / "app"
+DEMO = json.loads((APP / "data" / "demo_pets.json").read_text(encoding="utf-8"))
+PET = DEMO["pets"][0]
+PET_SCORE = round(PET["pawScore"])
+PET_PHOTO = APP / PET["photo"]
 
 HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:'Baloo 2';font-weight:800;src:url('file:///{APP.as_posix()}/assets/fonts/Baloo2-800.woff2') format('woff2');}}
@@ -51,8 +56,8 @@ p.sub{{font-size:22px;line-height:1.45;color:#3f5549;max-width:590px;margin-bott
     <div class="event">PetFinder.my × Kaggle · AI Fur Good 2027</div>
   </div>
   <div class="right">
-    <img class="photo" src="file:///{APP.as_posix()}/assets/pets/p01.jpg" />
-    <div class="score"><small>PawScore</small>84</div>
+    <img class="photo" src="file:///{PET_PHOTO.as_posix()}" />
+    <div class="score"><small>PawScore</small>{PET_SCORE}</div>
     <div class="badge">👆 <span><b>+RM0.25</b><br><span style="color:#71837a;font-weight:400">unlocked by one verified boop</span></span></div>
   </div>
 </div>
