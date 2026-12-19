@@ -12,10 +12,10 @@ const PLANS = [
     tagline: "For pet owners who want their best friend to look irresistible.",
     flag: "Most loved",
     features: [
-      "Unlimited PawReports (free plan: 10 per day)",
+      "Unlimited PawReports (free plan: 25 per day)",
       "Multi-photo best-pick: score up to 3 photos at once",
       "Premium PawCard ribbon + collectible badges",
-      "Priority entry to the monthly Rescue Contest",
+      "Early access to new AI photo-coaching features",
       "Monthly impact report: where your boops sent sponsor RM",
     ],
   },

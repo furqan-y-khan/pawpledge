@@ -5,7 +5,8 @@
  * from the page (never scraping); the demo links out to the PawPledge app with a sample rescue card.
  */
 (function () {
-  var BASE = "https://furqan-y-khan.github.io/pawpledge/";
+  var scriptEl = document.currentScript || document.querySelector('script[src*="embed.js"]');
+  var BASE = scriptEl ? scriptEl.src.replace(/embed\.js(\?.*)?$/, "") : "https://furqan-y-khan.github.io/pawpledge/";
   var mounts = document.querySelectorAll("[data-pawpledge-pet]");
   if (!mounts.length) return;
 

@@ -5,10 +5,10 @@ The demo cards are clearly labelled as starter-dataset samples; shelter names ar
 import json
 from pathlib import Path
 
+import onnxruntime as ort
 import numpy as np
 import pandas as pd
 from PIL import Image
-import onnxruntime as ort
 
 ROOT = Path(r"C:\Users\furka\Desktop\Kaggle\selfchoosekaggle")
 APP = ROOT / "app"
@@ -20,7 +20,7 @@ FLAGS = ["Subject Focus", "Eyes", "Face", "Near", "Action", "Accessory", "Group"
          "Human", "Occlusion", "Info", "Blur"]
 MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
-LABELS = ["Same day", "1–7 days", "8–30 days", "31–90 days", "100+ days / not adopted"]
+LABELS = ["Same day", "1–7 days", "8–30 days", "31–90 days", "100+ days / long stay"]
 SHELTERS = ["Demo Rescue · Selangor", "Demo Rescue · Penang", "Demo Rescue · Johor",
             "Demo Rescue · Perak", "Demo Rescue · Kuala Lumpur"]
 N_NAMES_OVERRIDE = {}
@@ -58,7 +58,7 @@ def main():
     # candidate filter: clear face-ish photos judged by model score later, mixed species/ages
     df["Type"] = pd.to_numeric(df["Type"], errors="coerce")
     rng = np.random.default_rng(7)
-    pool = df.sample(n=min(260, len(df)), random_state=7).copy()
+    pool = df.sample(n=min(700, len(df)), random_state=7).copy()
 
     out_dir = APP / "assets" / "pets"
     for old in out_dir.glob("p*.*"):
@@ -68,7 +68,9 @@ def main():
     records = []
     for idx, row in pool.iterrows():
         try:
-            img = Image.open(first_img[row["PetID"]]).convert("RGB")
+            raw_img = Image.open(first_img[row["PetID"]])
+            raw_img.draft("RGB", (448, 448))
+            img = raw_img.convert("RGB")
             x = preprocess_pil(img)
             score, flags = paw_sess.run(None, {"input": x})
             score = float(score[0][0])
@@ -99,33 +101,69 @@ def main():
             continue
     records.sort(key=lambda r: r["priority"], reverse=True)
 
-    # pick a varied, high-priority set: 8 pets, cover both species, avoid duplicates by name
+    # pick 8 pets across the priority range: 4 dogs + 4 cats, clean unique names, spread over 4 priority bands
+    fallback_names = ["Luna", "Milo", "Coco", "Bella", "Rocky", "Daisy", "Oreo", "Leo", "Mochi", "Pepper"]
+    bad_names = {"", "no name yet", "nan", "anonymous", "none", "unknown"}
     chosen = []
     seen_names = set()
     species_count = {1: 0, 2: 0}
-    for rec in records:
-        row = rec["row"]
-        raw_name = str(row.get("Name", "")).strip()
-        if raw_name in ("", "No Name Yet", "nan") or raw_name.lower() in seen_names:
-            continue
-        name = raw_name[:22]
-        t = int(row["Type"])
-        if species_count[t] >= 5:
-            continue
-        if rec["score"] < 35:
-            continue
+    fb_i = 0
+    chosen_ids = set()
+
+    def assign_name(rec):
+        nonlocal fb_i
+        raw = str(rec["row"].get("Name", "")).strip()
+        words = raw.split()
+        if (raw.lower() in bad_names or "/" in raw or len(raw) > 12 or len(words) > 2
+                or any(w.isupper() and len(w) > 1 for w in words)):
+            raw = ""
+        if not raw or raw.lower() in seen_names:
+            while fb_i < len(fallback_names) and fallback_names[fb_i].lower() in seen_names:
+                fb_i += 1
+            if fb_i >= len(fallback_names):
+                return False
+            raw = fallback_names[fb_i]
+            fb_i += 1
+        rec["chosen_name"] = raw[:22].strip()
+        seen_names.add(raw.lower())
+        return True
+
+    def add(rec, cap=4):
+        if id(rec) in chosen_ids:
+            return False
+        fp = rec["flag_probs"]
+        if fp[7] > 0.35 or fp[8] > 0.50 or fp[10] > 0.50:  # avoid collages, people-first and text-heavy photos
+            return False
+        t = int(rec["row"]["Type"])
+        if species_count.get(t, 0) >= cap:
+            return False
+        if not assign_name(rec):
+            return False
+        species_count[t] = species_count.get(t, 0) + 1
         chosen.append(rec)
-        seen_names.add(name.lower())
-        species_count[t] += 1
+        chosen_ids.add(id(rec))
+        return True
+
+    bands = np.array_split(np.arange(len(records)), 4)
+    for band in bands:
+        for t in (1, 2):
+            for idx in band:
+                rec = records[int(idx)]
+                if int(rec["row"]["Type"]) == t and add(rec):
+                    break
+    for rec in records:
         if len(chosen) >= 8:
             break
+        if species_count.get(int(rec["row"]["Type"]), 0) >= 4:
+            continue
+        add(rec)
     # sort final: highest priority first so the hero/spotlight is a strong candidate
     chosen.sort(key=lambda r: r["priority"], reverse=True)
 
     pets = []
     for i, rec in enumerate(chosen):
         row = rec["row"]
-        name = str(row["Name"]).strip()[:22]
+        name = rec.get("chosen_name") or f"Friend {i + 1}"
         species = "Dog" if int(row["Type"]) == 1 else "Cat"
         breed = breed_map.get(int(row["Breed1"]), "Mixed breed")
         age = int(row["Age"]) if pd.notna(row["Age"]) else 12

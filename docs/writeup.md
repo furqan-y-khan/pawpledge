@@ -7,9 +7,10 @@
 
 ## The problem
 
-A lonely "Donate Now" button rarely sparks giving. PetFinder.my, shelters and individual rescuers are stretched
-thin; they have neither time for supply drives nor budget for AI tools that cost more to run than they raise.
-Meanwhile pet lovers share photos, vote on cuteness and boop animals every day — moments that currently fund nothing.
+A lonely "Donate Now" button rarely sparks giving. PetFinder.my — Malaysia's leading animal-welfare platform with
+230,000+ animals listed and 89,000 adoptions — sees shelters and individual rescuers stretched thin; they have
+neither time for supply drives nor budget for AI tools that cost more to run than they raise. Meanwhile pet
+lovers share photos, vote on cuteness and boop animals every day — moments that currently fund nothing.
 
 ## The product (testable in two minutes)
 
@@ -61,7 +62,7 @@ predictor RMSE {{PAW_MEAN_RMSE}}; handcrafted colour/sharpness/edge features wit
 and HistGradientBoosting RMSE {{PAW_HGB_RMSE}} (3,000-image subset); a composition-flag oracle RMSE
 {{PAW_ORACLE_RMSE}} — showing the raw image, not just metadata, carries the signal. Error analysis covers
 score-decile residuals, worst cases and per-flag AP. The Notebook exports the best-fold ONNX, checks parity with
-PyTorch (**max |Δscore| = {{PAW_PARITY}}**) and evaluates an int8 variant for size/accuracy. Honest limits:
+PyTorch (**max |Δscore| = {{PAW_PARITY}}**) and produces an int8 variant for size comparison. Honest limits:
 PawPularity is page-view-derived and historical; the 12 flags are descriptive annotations that are only weakly
 correlated with the score in this starter data (|r| ≤ 0.03), so the coaching tips are expert-informed heuristics,
 not causal claims.

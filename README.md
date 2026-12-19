@@ -19,11 +19,11 @@ protects the pools. Pet owners and shelters can upgrade to premium plans.
 |---|---|
 | Data Science & Modeling (30%) | Three validated models with baselines, ablations and error analysis: PawPularity Vision (EfficientNet-B0 multi-task, 5-fold CV RMSE), Adoption Forecaster (LightGBM QWK + ablation ladder + compact MLP), BoopGuard (held-out-account ROC-AUC/PR-AUC). Every ONNX model used by the app is exported and parity-checked in the Notebook. |
 | Impact & Viability (30%) | Several independent payers: pet lovers (micro-donations), pet owners (Pet Parent Plus RM9.90/mo), shelters (Shelter Pro RM49/mo), local brands (capped Boop Pools). 0% platform fee on donations. Transparent money flow + safeguards (rate limits, one boop/pet/day, BoopGuard, 24h credit holds, sponsor hard caps, verified-shelter payouts). |
-| Functionality & UX (20%) | A live, responsive web app with fresh-input inference in the browser, sample images, clear edge-case handling (non-pet uploads, missing fields, already-booped-today, capped pools), shareable PawCard and offline-capable models. |
+| Functionality & UX (20%) | A live, responsive web app with fresh-input inference in the browser, sample images, clear edge-case handling (non-pet uploads, missing fields, already-booped-today, capped pools), shareable PawCard and client-side ONNX models cached after first load. |
 | Operating Cost & Margin (10%) | ONNX Runtime Web = **RM0 server inference**. Static hosting; the model is cached by the browser. A built-in calculator compares hosting + payment fees per 1,000 active users with expected funds raised; defaults are deliberately conservative. |
 | Writeup & Demo Video (10%) | ≤1,500-word Writeup + 3-minute walkthrough video, cost table, validation numbers and an honest limitations section. |
 | Bonus: Budget Deployment | Zero-server architecture and a cost calculator; self-host instructions (static assets + CDN). |
-| Bonus: Community Engagement | Daily boop streaks, Boop Battles, leaderboards, share cards, ML-picked daily Spotlight, referral loop. |
+| Bonus: Community Engagement | Daily boop streaks, Boop Battles, leaderboards, share cards and an ML-picked daily Spotlight. |
 | Bonus: Premium Feature | Pet Parent Plus and Shelter Pro subscriptions, plus sponsor Boop Pools — all testable in the sandbox. |
 
 ## Repository map

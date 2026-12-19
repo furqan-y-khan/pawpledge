@@ -44,7 +44,7 @@ repl = {
     "{{BOOP_AUC}}": f(bg.get("roc_auc"), 3),
     "{{BOOP_AP}}": f(bg.get("pr_auc"), 3),
     "{{BOOP_F1}}": f(bg.get("best_f1"), 3),
-    "{{BOOP_RATE}}": f(bg.get("bot_rate"), 2),
+    "{{BOOP_RATE}}": f"{float(bg.get('bot_rate') or 0) * 100:.1f}%",
 }
 cost = m.get("unit_economics_at_1000_users", {})
 cost_map = {

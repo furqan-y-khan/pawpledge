@@ -1,5 +1,6 @@
 """Capture polished product screenshots for the Kaggle Writeup Media Gallery (run after final models/data)."""
 import asyncio
+import base64
 from pathlib import Path
 
 from playwright.async_api import async_playwright
@@ -38,6 +39,11 @@ async def main():
         await page.evaluate("document.querySelector('#pawCardCanvas').scrollIntoView({block:'center'})")
         await page.wait_for_timeout(1200)
         await page.screenshot(path=str(OUT / "03_pawcard.png"))
+        try:
+            data_url = await page.evaluate("document.querySelector('#pawCardCanvas').toDataURL('image/png')")
+            (OUT / "pawcard.png").write_bytes(base64.b64decode(data_url.split(",", 1)[1]))
+        except Exception as e:
+            print("could not save pawcard png:", e)
 
         # 4) Adoption outlook
         await page.evaluate("document.querySelector('#adoptionForm').scrollIntoView({block:'center'})")

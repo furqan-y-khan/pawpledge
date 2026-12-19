@@ -54,7 +54,7 @@ const DEFAULT_STATE = () => ({
   invoices: [],
   battleVotes: {}, // battleId -> { choice, day, amount }
   sponsorPools: [], // user-created demo pools are part of pools
-  usage: { day: null, analyses: 0 }, // free plan: up to 10 photo reports per day
+  usage: { day: null, analyses: 0 }, // free plan: up to 25 photo reports per day
 });
 
 function clone(obj) {
@@ -246,7 +246,7 @@ export const store = {
   canAnalyze() {
     if (this.state.user.plan?.key === "parent") return true;
     const u = this.state.usage;
-    return !u || u.day !== localDayKey() || (u.analyses || 0) < 10;
+    return !u || u.day !== localDayKey() || (u.analyses || 0) < 25;
   },
 
   sumLedger(type) {

@@ -249,7 +249,7 @@ function paintAnalyzer() {
           <span class="chip line">~6 MB model, cached</span>
         </div>
         <div class="stack" style="gap:12px">
-          <div class="flex" style="align-items:flex-start"><span class="inline-icon">🎯</span><div><strong>PawScore 0–100</strong><br><span class="small muted">A photo-appeal estimate trained on 9,885 labelled PetFinder photos.</span></div></div>
+          <div class="flex" style="align-items:flex-start"><span class="inline-icon">🎯</span><div><strong>PawScore 0–100</strong><br><span class="small muted">A photo-appeal estimate trained on 9,885 labelled PetFinder photos. A typical photo scores about 38.</span></div></div>
           <div class="flex" style="align-items:flex-start"><span class="inline-icon">🔍</span><div><strong>12 composition flags</strong><br><span class="small muted">Focus, eyes, face, blur, clutter and more — each with a fix tip.</span></div></div>
           <div class="flex" style="align-items:flex-start"><span class="inline-icon">🏠</span><div><strong>Adoption outlook</strong><br><span class="small muted">Trained on 14,993 starter profiles; see expected adoption pace after the photo scan.</span></div></div>
           <div class="flex" style="align-items:flex-start"><span class="inline-icon">🐶</span><div><strong>Pet check</strong><br><span class="small muted">A lightweight ImageNet model spots cats, dogs and non-pet uploads.</span></div></div>
@@ -293,7 +293,7 @@ async function pickImageFromUrl(src, pet) {
 
 async function beginAnalysis({ img, url, filename, petName, petId, source }) {
   if (!store.canAnalyze()) {
-    toast("Free plan: 10 photo reports per day. Pet Parent Plus unlocks unlimited reports and best-pick.", 4200);
+    toast("Free plan: 25 photo reports per day. Pet Parent Plus unlocks unlimited reports and best-pick.", 4200);
     state.status = "idle";
     paintAnalyzer();
     return;
@@ -444,6 +444,7 @@ function paintResults() {
             <span class="chip">${species ? `${esc(species)} detected` : "Photo analysed"}</span>
             ${pet && pet.topClass ? `<span class="chip line">🧬 ${esc(pet.topClass)}</span>` : ""}
             <span class="chip line">On-device · 5-fold vision model</span>
+            <span class="chip line">PawPularity mean ≈ 38</span>
           </div>
           ${pet && !pet.isPet ? `<p class="tiny" style="color:#a33a20;margin-top:8px">⚠️ Pet check: ${Math.round((pet.petProb || 0) * 100)}% chance this is a cat or dog. You can still continue with the analysis.</p>` : ""}
         </div>

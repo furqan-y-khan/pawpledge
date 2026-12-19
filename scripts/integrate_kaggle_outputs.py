@@ -1,5 +1,6 @@
 """Download the final Kaggle notebook outputs and wire the ONNX models/metrics into the app."""
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -7,6 +8,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import onnx
 import onnxruntime as ort
 
 ROOT = Path(r"C:\Users\furka\Desktop\Kaggle\selfchoosekaggle")
@@ -33,21 +35,37 @@ def find(pattern):
     return matches[0]
 
 
+def sanitize(obj):
+    if isinstance(obj, dict):
+        return {k: sanitize(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [sanitize(v) for v in obj]
+    if isinstance(obj, float) and (math.isnan(obj) or math.isinf(obj)):
+        return None
+    return obj
+
+
+def copy_merged_onnx(src, dst):
+    """Load (following external-data files next to src) and save as one self-contained ONNX file."""
+    model = onnx.load(str(src), load_external_data=True)
+    onnx.save_model(model, str(dst))
+    print("merged", src.name, "->", dst, f"{dst.stat().st_size / 1e6:.2f} MB")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
     run([sys.executable, "-m", "kaggle", "kernels", "output", KERNEL, "-p", str(OUT), "--force"], env=env)
 
     models_dir = APP / "models"
-    shutil.copyfile(find("pawpularity_best_fold*.onnx"), models_dir / "pawpularity.onnx")
-    # prefer the fp32 file if the glob matched the int8 file first
-    intro = find("pawpularity_best_fold*_int8.onnx")
     fp32 = [p for p in OUT.rglob("pawpularity_best_fold*.onnx") if not p.name.endswith("_int8.onnx")]
-    shutil.copyfile(fp32[0], models_dir / "pawpularity.onnx")
-    shutil.copyfile(find("adoption_compact.onnx"), models_dir / "adoption.onnx")
-    shutil.copyfile(find("boopguard.onnx"), models_dir / "boopguard.onnx")
+    if not fp32:
+        raise FileNotFoundError("no fp32 pawpularity ONNX found")
+    copy_merged_onnx(fp32[0], models_dir / "pawpularity.onnx")
+    copy_merged_onnx(find("adoption_compact.onnx"), models_dir / "adoption.onnx")
+    copy_merged_onnx(find("boopguard.onnx"), models_dir / "boopguard.onnx")
 
-    metrics = json.loads(find("metrics.json").read_text(encoding="utf-8"))
+    metrics = sanitize(json.loads(find("metrics.json").read_text(encoding="utf-8")))
     (APP / "data" / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     manifest = json.loads(find("models_manifest.json").read_text(encoding="utf-8"))
 

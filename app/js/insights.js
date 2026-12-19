@@ -70,10 +70,11 @@ export const FLAG_META = [
 
 export function gradeFor(score) {
   const s = Number(score);
-  if (s >= 85) return { label: "Certified Boopable", blurb: "Hall-of-fame cute — lead with this photo." };
-  if (s >= 70) return { label: "Very Pawpular", blurb: "A strong photo that should turn heads." };
-  if (s >= 55) return { label: "Pretty Pawpular", blurb: "Lovely — a couple of tweaks could lift it further." };
-  if (s >= 40) return { label: "Growing on people", blurb: "Promising bones; try the coaching tips below." };
+  // Bands are calibrated to the PawPularity scale (median ~33, mean ~38 in the starter data), not a percentile.
+  if (s >= 55) return { label: "Certified Boopable", blurb: "Hall-of-fame cute — lead with this photo." };
+  if (s >= 45) return { label: "Very Pawpular", blurb: "A strong photo that should turn heads." };
+  if (s >= 38) return { label: "Pretty Pawpular", blurb: "Lovely — a couple of tweaks could lift it further." };
+  if (s >= 30) return { label: "Growing on people", blurb: "Promising bones; try the coaching tips below." };
   return { label: "Needs a glow-up", blurb: "Small changes to light, framing and focus will help a lot." };
 }
 
@@ -115,7 +116,7 @@ export const ADOPTION_LABELS = [
   { id: 1, label: "1–7 days", hint: "Within a week" },
   { id: 2, label: "8–30 days", hint: "Within a month" },
   { id: 3, label: "31–90 days", hint: "One to three months" },
-  { id: 4, label: "100+ days / not adopted", hint: "Long stay or not adopted" },
+  { id: 4, label: "100+ days / long stay", hint: "Long stay or not adopted" },
 ];
 
 export function priorityLabel(value) {

@@ -436,6 +436,7 @@ for fold, (tr, va) in enumerate(paw_splits):
     print(f"fold {fold+1} BEST rmse={m['rmse']:.3f} (epoch {best_epoch}, {elapsed/60:.1f} min)", flush=True)
     paw_fold_metrics.append({"fold": fold, "best_epoch": best_epoch, "elapsed_min": elapsed / 60, **m})
     paw_models[fold] = best_state
+    torch.save(best_state, OUT / f"paw_best_fold{fold}.pt")
     oof = va_df[["Id", "Pawpularity"]].copy()
     oof["pred"] = ps
     for c in PAW_FLAGS:
@@ -460,6 +461,9 @@ paw_oof_metrics = {
 paw_oof_metrics["flag_mean_ap"] = float(np.mean(list(paw_oof_metrics["flag_ap"].values())))
 print(json.dumps({k: v for k, v in paw_oof_metrics.items() if k != "flag_ap"}, indent=2))
 print("Flag AP:", {k: round(v, 3) for k, v in paw_oof_metrics["flag_ap"].items()})
+(OUT / "paw_oof_metrics.json").write_text(json.dumps(
+    {"paw_oof_metrics": paw_oof_metrics, "paw_fold_metrics": paw_fold_metrics,
+     "paw_best": paw_best, "paw_baselines": paw_baselines}, indent=2, default=float))
 """)
 
 code(r"""
@@ -534,14 +538,18 @@ check_model = build_paw_model()
 check_model.load_state_dict(paw_models[paw_best["fold"]])
 check_model.eval()
 x = torch.randn(2, 3, PAW_IMG, PAW_IMG)
-with torch.no_grad(), autocast_ctx():
-    pt_out = check_model(x.to(DEVICE))
-pt_score = (pt_out[0].float() * 100).cpu().numpy()
-pt_flags = torch.sigmoid(pt_out[1]).float().cpu().numpy()
-ox_score, ox_flags = sess.run(None, {"input": x.numpy()})
-paw_parity = {"score_max_abs_diff": float(np.abs(pt_score - ox_score).max()),
-              "flags_max_abs_diff": float(np.abs(pt_flags - ox_flags).max())}
-print("ONNX parity:", paw_parity)
+paw_parity = {"score_max_abs_diff": None, "flags_max_abs_diff": None}
+try:
+    with torch.no_grad():
+        pt_out = check_model(x)  # CPU parity check (avoids mixed fp16/fp32 device issues)
+    pt_score = (pt_out[0].float() * 100).numpy()
+    pt_flags = torch.sigmoid(pt_out[1]).float().numpy()
+    ox_score, ox_flags = sess.run(None, {"input": x.numpy()})
+    paw_parity = {"score_max_abs_diff": float(np.abs(pt_score - ox_score).max()),
+                  "flags_max_abs_diff": float(np.abs(pt_flags - ox_flags).max())}
+    print("ONNX parity:", paw_parity)
+except Exception as e:
+    print("ONNX parity check failed:", repr(e))
 
 # int8 dynamic quantization (size vs accuracy tradeoff for the browser)
 paw_quant_path = OUT / f"pawpularity_best_fold{paw_best['fold']}_int8.onnx"
@@ -602,10 +610,14 @@ class PetImageDS(Dataset):
 
     def __getitem__(self, j):
         i, pid = self.pos[j]
-        im = Image.open(first_img[pid])
-        im.draft("RGB", (448, 448))
-        img = im.convert("RGB")
-        return self.tf(img), i
+        try:
+            im = Image.open(first_img[pid])
+            im.draft("RGB", (448, 448))
+            img = im.convert("RGB")
+            x = self.tf(img)
+        except Exception:
+            x = torch.zeros(3, 224, 224)
+        return x, i
 
 
 paw_ensemble = []

@@ -181,6 +181,7 @@ function bodyHtml() {
 &lt;script src="https://furqan-y-khan.github.io/pawpledge/embed.js" defer&gt;&lt;/script&gt;</div>
           <div class="flex" style="margin-top:10px">
             <button class="btn btn-ghost btn-small" type="button" data-action="copy-embed">Copy snippet</button>
+            <a class="btn btn-ghost btn-small" href="embed_demo.html" target="_blank" rel="noopener">Preview a demo listing ↗</a>
             <span class="tiny muted">The demo stand-in is this site + the source on GitHub.</span>
           </div>
         </div>

@@ -20,6 +20,7 @@ app/.deploy/
 kaggle/notebook/run_log*.txt
 kaggle/notebook/stream_*.log
 kaggle/notebook/logs_*.txt
+kaggle/notebook/code_cells_dump.txt
 kaggle/outputs/
 docs/screenshots/_raw/
 
@@ -28,3 +29,5 @@ docs/media/tts/
 docs/media/raw_video/
 docs/media/frames/
 docs/media/*.wav
+submission_package/
+docs/pawpledge_submission_assets.zip

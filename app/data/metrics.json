@@ -1,23 +1,205 @@
 {
+  "generated_at": "preview (v4 paw + local adoption/boopguard)",
   "pawpularity": {
     "n": 9885,
-    "oof_rmse": null,
-    "oof_mae": null,
-    "oof_r2": null,
-    "flag_mean_ap": null,
+    "arch": "efficientnet_b0",
+    "image_size": 224,
+    "folds": 5,
+    "oof_rmse": 19.79709081374079,
+    "oof_mae": 14.616554260253906,
+    "oof_r2": 0.07625502347946167,
+    "flag_mean_ap": 0.699,
+    "flag_ap": {
+      "Subject Focus": 0.316,
+      "Eyes": 0.951,
+      "Face": 0.986,
+      "Near": 0.989,
+      "Action": 0.029,
+      "Accessory": 0.458,
+      "Group": 0.705,
+      "Collage": 0.894,
+      "Human": 0.911,
+      "Occlusion": 0.85,
+      "Info": 0.819,
+      "Blur": 0.48
+    },
     "baselines": {
-      "mean": {},
-      "ridge_handcrafted": {},
-      "hgb_handcrafted": {},
-      "ridge_flags_oracle": {}
-    }
+      "mean": {
+        "rmse": 20.598,
+        "mae": 15.43
+      },
+      "ridge_flags_oracle": {
+        "rmse": 20.609,
+        "mae": 15.44
+      },
+      "ridge_handcrafted": {
+        "rmse": 20.476,
+        "mae": 15.43
+      },
+      "hgb_handcrafted": {
+        "rmse": 20.576,
+        "mae": 15.45
+      }
+    },
+    "fold_metrics": [
+      {
+        "fold": 0,
+        "best_epoch": 12,
+        "rmse": 19.606
+      },
+      {
+        "fold": 1,
+        "best_epoch": 15,
+        "rmse": 20.149
+      },
+      {
+        "fold": 2,
+        "best_epoch": 15,
+        "rmse": 19.715
+      },
+      {
+        "fold": 3,
+        "best_epoch": 14,
+        "rmse": 19.684
+      },
+      {
+        "fold": 4,
+        "best_epoch": 13,
+        "rmse": 19.827
+      }
+    ],
+    "best_fold": 0,
+    "deployed_fold_rmse": 19.606,
+    "deployed_onnx_rmse_note": "best single fold is exported; OOF metrics are the 5-fold ensemble",
+    "onnx_parity": null,
+    "int8_quantization": null
   },
   "adoption": {
     "n": 14993,
-    "full": {},
-    "compact": {},
-    "baseline": {},
-    "ablations": {}
+    "full": {
+      "qwk": 0.4122882440056548,
+      "mean_fold_qwk": 0.4123360059148635,
+      "macro_f1": 0.3637109049803461,
+      "accuracy": 0.4564796905222437,
+      "qwk_expected_round": 0.3541147689481593
+    },
+    "compact": {
+      "qwk": 0.2883152763985056,
+      "oof_qwk_argmax": 0.2883152763985056,
+      "mean_fold_qwk": 0.28842117529923816,
+      "fold_qwk": [
+        0.2905805213178171,
+        0.2872828038345364,
+        0.285528870706369,
+        0.2774918861079626,
+        0.3012217945295055
+      ],
+      "features": [
+        "type",
+        "age_months",
+        "fee",
+        "sterilized",
+        "vaccinated",
+        "dewormed",
+        "health",
+        "photo_amt",
+        "paw_score",
+        "flag_0",
+        "flag_1",
+        "flag_2",
+        "flag_3",
+        "flag_4",
+        "flag_5",
+        "flag_6",
+        "flag_7",
+        "flag_8",
+        "flag_9",
+        "flag_10",
+        "flag_11"
+      ],
+      "best_epochs": [
+        76,
+        38,
+        140,
+        70,
+        26
+      ],
+      "architecture": "MLP 21->64->64->5, ReLU, dropout 0.1, 150 epochs max, early stop on fold QWK"
+    },
+    "baseline": {
+      "majority_qwk": 0.0,
+      "logistic_qwk": 0.29035826222031136
+    },
+    "ablations": {
+      "tabular_only": 0.3934900386987139,
+      "tabular_photo": 0.3873201275154744,
+      "tabular_text": 0.407050502751113,
+      "full": 0.4122882440056548
+    },
+    "ablation_details": {
+      "tabular_only": {
+        "fold_qwk_argmax": [
+          0.35670217249505964,
+          0.406796767143876,
+          0.411806212331458,
+          0.3897985424566047,
+          0.40206357721854247
+        ],
+        "mean_fold_qwk": 0.39343345432910815,
+        "qwk_argmax": 0.3934900386987139,
+        "qwk_expected_round": 0.34131873621113107,
+        "qwk_expected": 0.34131873621113107,
+        "accuracy_argmax": 0.4474754885613286,
+        "macro_f1_argmax": 0.36046876339861783
+      },
+      "tabular_photo": {
+        "fold_qwk_argmax": [
+          0.3645811691457851,
+          0.38922431897230836,
+          0.3908755885796473,
+          0.3853608902990009,
+          0.4063549524527317
+        ],
+        "mean_fold_qwk": 0.3872793838898947,
+        "qwk_argmax": 0.3873201275154744,
+        "qwk_expected_round": 0.3255943784433798,
+        "qwk_expected": 0.3255943784433798,
+        "accuracy_argmax": 0.4346028146468352,
+        "macro_f1_argmax": 0.337008486702369
+      },
+      "tabular_text": {
+        "fold_qwk_argmax": [
+          0.40721121566071294,
+          0.42147614823280544,
+          0.41045170017677,
+          0.39496583342489566,
+          0.40100899226575915
+        ],
+        "mean_fold_qwk": 0.4070227779521886,
+        "qwk_argmax": 0.407050502751113,
+        "qwk_expected_round": 0.3502590960290979,
+        "qwk_expected": 0.3502590960290979,
+        "accuracy_argmax": 0.45928099779897286,
+        "macro_f1_argmax": 0.3713568378367137
+      },
+      "full": {
+        "fold_qwk_argmax": [
+          0.40829475926159775,
+          0.4024846793496224,
+          0.42488551438082567,
+          0.41890103137916224,
+          0.40711404520310956
+        ],
+        "mean_fold_qwk": 0.4123360059148635,
+        "qwk_argmax": 0.4122882440056548,
+        "qwk_expected_round": 0.3541147689481593,
+        "qwk_expected": 0.3541147689481593,
+        "accuracy_argmax": 0.4564796905222437,
+        "macro_f1_argmax": 0.3637109049803461,
+        "feature_set": "tabular+text_svd+photo"
+      }
+    },
+    "onnx_parity": null
   },
   "boopguard": {
     "n_accounts": 5901,
@@ -34,5 +216,23 @@
     "recall_at_top5pct": 0.6666666666666666,
     "mlp_roc_auc": 0.7914091278017107,
     "mlp_pr_auc": 0.6266788136911728
+  },
+  "unit_economics_at_1000_users": {
+    "mau": 1000,
+    "donor_pct": 0.03,
+    "avg_donation": 12.0,
+    "premium_pct": 0.02,
+    "sponsors": 1,
+    "pool": 500.0,
+    "donations_gross": 360.0,
+    "payment_fees": 40.44,
+    "donations_net": 319.56,
+    "sponsor_funds": 500.0,
+    "funds_to_shelters": 819.56,
+    "premium_mrr": 198.0,
+    "operating_cost": 200.44,
+    "funds_per_1000_users": 819.56,
+    "cost_per_1000_users": 200.44,
+    "cost_pct_of_funds": 24.46
   }
 }
