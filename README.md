@@ -9,8 +9,9 @@ into a shareable card; friends boop, capped **sponsor Boop Pools** convert verif
 protects the pools. Pet owners and shelters can upgrade to premium plans.
 
 - **Live demo:** https://furqan-y-khan.github.io/pawpledge/
+- **Demo video (2:22):** https://www.youtube.com/watch?v=EuZjSfZgT0s
 - **Kaggle Notebook (models + validation):** https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models
-- **Competition Writeup:** see the competition page (link added once submitted)
+- **Competition Writeup (submitted 2026-12-19, Main Track):** https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/pawpledge-turn-boops-into-bowls
 - **All payments / sponsor pools in the demo are simulated (sandbox). No real money moves.**
 
 ![PawPledge home screen](docs/media/screenshots/01_home.png)

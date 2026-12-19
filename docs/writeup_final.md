@@ -3,7 +3,7 @@
 **Subtitle:** On-device AI that turns everyday pet-lover moments into steady funding for shelters and rescuers.
 
 **Live demo:** https://furqan-y-khan.github.io/pawpledge/ · **Code:** https://github.com/furqan-y-khan/pawpledge ·
-**Notebook:** https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models · **Video:** https://www.youtube.com/watch?v=YOUR_VIDEO_ID
+**Notebook:** https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models · **Video:** https://www.youtube.com/watch?v=EuZjSfZgT0s
 
 ## The problem
 
@@ -137,4 +137,4 @@ hackathon model, not a financial forecast.
   https://github.com/furqan-y-khan/pawpledge
 - **Data:** PetFinder.my Adoption Prediction & Pawpularity Contest starter datasets; synthetic logs with fixed
   seeds; no live PetFinder.my content is scraped.
-- **Demo video:** https://www.youtube.com/watch?v=YOUR_VIDEO_ID (3 minutes, covers the full journey above).
+- **Demo video:** https://www.youtube.com/watch?v=EuZjSfZgT0s (3 minutes, covers the full journey above).

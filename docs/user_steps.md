@@ -1,5 +1,29 @@
 # Final manual steps (YouTube + Kaggle Writeup)
 
+## Current status — 2026-12-19
+
+The Writeup is **PUBLISHED** on Kaggle (Main Track, writeup id `134195` / hackathon writeup id `98735`):
+https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/pawpledge-turn-boops-into-bowls
+
+Verified through the official public Hackathon API:
+
+- YouTube video in the Media Gallery: https://www.youtube.com/watch?v=EuZjSfZgT0s
+- Cover image saved; 11 Media Gallery images
+- Additional links: live demo, GitHub repository, Kaggle Notebook
+- Attachments: `pawpledge-ai-fur-good-models.ipynb` and `pawpledge_submission_assets.zip`
+
+**One fix is still needed:** the published body was pasted before the video URL was inserted and lost its
+Markdown formatting. It currently contains `YOUR_VIDEO_ID` twice and has no headings/bold/table markup.
+The final, corrected body (with the real YouTube link) is in `docs/writeup_body.md`.
+
+1. Open the published Writeup editor.
+2. Replace the whole description/body with the **raw text** of `docs/writeup_body.md` (open the file in Notepad or
+   VS Code → select all → copy → paste; do not copy from a rendered chat/preview).
+3. Keep the title/subtitle as they are, then **Save/Publish** again.
+4. Re-run `python scripts/audit_submitted_writeup.py` — it should print `VERDICT: OK`.
+
+The remaining steps below are kept for reference and for any future edits.
+
 The engineering, models, demo, notebook, writeup text, cover, screenshots and video are ready.
 Two steps need your logged-in accounts (the Kaggle API token cannot create a Writeup, and YouTube needs a Google login).
 
@@ -19,7 +43,7 @@ Two steps need your logged-in accounts (the Kaggle API token cannot create a Wri
 2. Choose **Main Track** if a track is requested (it is the only track; Category Awards are separate).
 3. **Title:** `PawPledge — Turn boops into bowls`
 4. **Subtitle:** `On-device AI that turns everyday pet-lover moments into steady funding for shelters and rescuers.`
-5. **Body:** paste the content of `docs/writeup_body.md` (starts with `**Live demo:**`; ≈1,440 words, under 1,500).
+5. **Body:** paste the content of `docs/writeup_body.md` (starts with `**Live demo:**`; ≈1,420 words, under 1,500).
    Note: `writeup_body.md` still contains `YOUR_VIDEO_ID` until the YouTube link is filled — send me the link
    (or put it in `docs/video_url.txt` and run `python scripts/fill_writeup.py`) before pasting.
 6. **Media Gallery:**

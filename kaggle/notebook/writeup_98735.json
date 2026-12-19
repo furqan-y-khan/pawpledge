@@ -1,0 +1,351 @@
+{
+  "id": 98735,
+  "team": {
+    "id": 17646270,
+    "teamName": "Furqan yaqub Khan ",
+    "competitionId": 179593,
+    "teamLeaderId": 1927688,
+    "teamMembers": [
+      {
+        "displayName": "Furqan yaqub Khan ",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "url": "/furkaan309",
+        "userName": "furkaan309",
+        "tier": "CONTRIBUTOR",
+        "id": 1927688,
+        "profileUrl": "/furkaan309",
+        "performanceTier": "CONTRIBUTOR",
+        "userId": 1927688,
+        "progressionOptOut": false
+      }
+    ]
+  },
+  "write_up": {
+    "id": 134195,
+    "topicId": 770079,
+    "title": "PawPledge \u2014 Turn boops into bowls",
+    "subtitle": "On-device AI that turns everyday pet-lover moments into steady funding for shelters and rescuers.",
+    "message": {
+      "id": 3572262,
+      "postDate": "2026-12-19T10:19:29.957Z",
+      "rawMarkdown": "Live demo: https://furqan-y-khan.github.io/pawpledge/ \u00b7 Code: https://github.com/furqan-y-khan/pawpledge \u00b7 Notebook: https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models \u00b7 Video: https://www.youtube.com/watch?v=YOUR_VIDEO_ID\n\nThe problem\nA lonely \"Donate Now\" button rarely sparks giving. PetFinder.my \u2014 Malaysia's leading animal-welfare platform with 230,000+ animals listed and 89,000 adoptions \u2014 sees shelters and individual rescuers stretched thin; they have neither time for supply drives nor budget for AI tools that cost more to run than they raise. Meanwhile pet lovers share photos, vote on cuteness and boop animals every day \u2014 moments that currently fund nothing.\n\nThe product (testable in two minutes)\nPawPledge turns those moments into steady funding. It is a standalone web app and an embeddable widget for PetFinder.my pet pages (two lines of HTML).\n\nBoost a pet. Upload any photo (or pick a starter-dataset demo pet). Three models run in the browser via ONNX Runtime Web: PawPularity Vision returns a 0\u2013100 PawScore, 12 composition flags and plain-language coaching tips; a lightweight pet check confirms cat/dog/non-pet; the Adoption Forecaster turns a few listing fields into an adoption outlook. The moment becomes a shareable PawCard (PNG / Web Share).\nBoop it. One free boop per pet per day builds a streak and unlocks sponsor ringgit from a hard-capped Boop Pool (e.g. RM0.10 per verified boop, RM500 cap). Direct donations of RM5/10/20 use a simulated checkout with a sandbox receipt.\nRescue Spotlight & Boop Battles. The ML Spotlight Picker ranks pets by 0.5 \u00d7 (PawScore/100) + 0.5 \u00d7 P(predicted stay \u226531 days) + 0.15 \u00d7 uncertainty, favouring cute pets predicted to wait longest. Daily battles add a second capped sponsor conversion; leaderboards and streaks reward repeat activity.\nShelter Studio. A demo dashboard with the boost-priority queue, predicted pace, slow-adoption risk, CSV export, embed snippet and a BoopGuard console where judges switch between a devoted fan and a bot burst and watch the exported ONNX model score each account.\nPremium. Pet Parent Plus (RM9.90/mo: unlimited reports, multi-photo best-pick, premium cards/badges, early access to new coaching features) and Shelter Pro (RM49/mo: bulk scoring, forecasts, priority queue, analytics, export, widget; first 20 listings free).\nThe same build covers all three category-award angles: Budget Deployment (RM0 server inference, static CDN, browser-cached models), Community Engagement (daily boops, streaks, Boop Battles, leaderboards, share cards) and Premium Features (testable Pet Parent Plus / Shelter Pro plans).\n\nWho pays, and how the money moves\nPayer\tWhy they pay\tFlow\nPet lovers\tImpulse micro-donations after a cute moment; streaks\tHosted checkout (FPX/card in production) \u2192 PetFinder.my trust account \u2192 verified shelter/rescuer. 100% of donations minus payment fees; 0% platform fee on donations.\nSponsors (local brands)\tMeasurable cause-marketing with a hard cap and report\tInvoiced Boop Pool (no card fee) \u2192 verified shelters; BoopGuard and caps protect the pool.\nPet owners\tBetter photos \u2192 faster adoption; identity/badges; impact report\tPet Parent Plus subscription; revenue funds platform operations so donations stay fee-free.\nShelters\tSave time on photo editing, prioritisation and reporting\tShelter Pro subscription; free for small rescuers (<20 listings).\nSimulated vs production hooks. Every payment, subscription and sponsor pool in the demo is simulated and labelled \"Sandbox\" \u2014 no card fields are collected and no money moves. In production a hosted FPX/card checkout creates a payment intent; a signed webhook writes a ledger entry; donations settle into PetFinder.my's trust account and verified shelters receive scheduled payouts with statements. Sponsor pools are invoiced with a signed insertion order and a monthly impact report; premium plans use recurring billing. Sandbox receipts carry amounts, estimated fees, net-to-shelter and reference IDs so judges can test the flow end to end.\n\nThe models, validation and error analysis\nAll model metrics come from the public Notebook's 5-fold cross-validation, saved in metrics.json.\n\nPawPularity Vision \u2014 EfficientNet-B0, one head for the score (MSE) and one for the 12 flags (BCE), trained multi-task on 9,912 labelled PawPularity photos with a 5-fold stratified split. Out-of-fold RMSE 19.74, MAE 14.56, R\u00b2 0.081, mean flag average precision 0.696. Baselines: mean predictor RMSE 20.59; handcrafted colour/sharpness/edge features with ridge RMSE 20.53 and HistGradientBoosting RMSE 20.66 (3,000-image subset); a composition-flag oracle RMSE 20.59 \u2014 showing the raw image, not just metadata, carries the signal. Error analysis covers score-decile residuals, worst cases and per-flag AP. The Notebook exports the best-fold ONNX; a PyTorch re-check of that export gives max |\u0394score| = 2.1e-05, and the cell also produces an int8 variant for size comparison. Honest limits: PawPularity is page-view-derived and historical; the 12 flags are descriptive annotations that are only weakly correlated with the score in this starter data (|r| \u2264 0.03), so the coaching tips are expert-informed heuristics, not causal claims.\n\nAdoption Forecaster \u2014 LightGBM on 14,993 profiles with 5-fold CV, quadratic weighted kappa (QWK): full model (tabular + handcrafted text + TF-IDF/SVD + first-photo features from the PawPularity ensemble) QWK 0.420; ablations: tabular only 0.393, + photo features 0.398,\n\ndescription text 0.404. Baselines: majority 0.000; logistic regression on one-hot tabular 0.290. The browser ships a 21-feature MLP (profile fields + photo score/flags) with OOF QWK 0.296, exported to ONNX and parity-checked (max |\u0394| = <1e-6). The Notebook reports both so the trade-off is visible; we use these predictions correlationally, not causally.\nBoopGuard \u2014 account-level LightGBM + deployable MLP on 25 behavioural features (velocity, device/IP sharing, account age, captcha behaviour, pet concentration, action mix). Data is a documented synthetic event log (6,000 accounts, 21 days, overlapping human/bot patterns; accounts split 80/20, no account in both sides): ROC-AUC 0.876, PR-AUC 0.729, best F1 0.733 at bot rate 4.8%; the exported MLP scores the Studio console live. This validates the pipeline and decision economics; production would retrain on real logs.\n\nSafeguards against bots and abuse\nOne boop per pet per day; per-account rate limits; captcha triggers; device/IP checks.\nBoopGuard risk score (block/hold/allow) plus 24-hour credit holds before sponsor conversion.\nSponsor pools have a hard cap and signed budget; conversions stop automatically when exhausted.\nOnly verified shelters receive payouts; transparent ledger with receipts and statements; refund/idempotency hooks for payments.\nNo scraping of live PetFinder.my; demo pets are starter-dataset samples; on-device inference means uploaded photos never leave the visitor's browser.\nOperating cost & margin (per 1,000 monthly active users)\nDefaults in the app's calculator: 3% of MAU donate once a month, average RM12; 2.9% + RM1 payment fee per donation; one sponsor Boop Pool of RM500 per month; 2% of MAU on Pet Parent Plus at RM9.90/month; static CDN hosting + monitoring RM60/month; trust & safety/support RM100/month; inference RM0 \u2014 models run in the browser (~16 MB cached once).\n\nLine\tPer month at 1,000 MAU\nDonations gross / payment fees / net to shelters\tRM 360 / RM 40 / RM 320\nSponsor Boop Pools (invoiced)\tRM 500\nExpected funds to shelters\tRM 820\nPremium MRR (covers platform ops)\tRM 198\nOperating cost (hosting + support + fees)\tRM 200\nCost per 1,000 active users\tRM 200.44 vs RM 820 funds raised\nCost as % of funds raised\t24.5%\nFixed hosting/support is shared as scale grows and inference stays at zero, so the margin improves. This is a hackathon model, not a financial forecast.\n\nLimitations and what we would do next\nHistorical datasets (2019 Malaysian profiles; page-view-derived PawPularity) mean distribution shift; recalibrate and fine-tune on current PetFinder.my data with the hosts' permission.\nPhoto-composition flags are descriptive, not causal; validate coaching tips with an A/B test on listing outcomes.\nBoopGuard's synthetic logs are a test harness; deploy on real event logs with drift monitoring and human review.\nThe sandbox checkout would be replaced by an FPX/card gateway with receipts and payout reconciliation; sponsor pools via invoicing.\nPet Parent Plus and Shelter Pro need a real account/billing backend, image moderation and fraud checks (the pet check model already warns on non-pet images).\nBoop Battles, leaderboards and streaks run locally; production needs a small serverless backend and moderation.\nReproducibility and links\nLive demo (public, no login): https://furqan-y-khan.github.io/pawpledge/\nPublic Kaggle Notebook (runs end-to-end, attached under Project Files): https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models\nPublic GitHub repo (app, models, training scripts, notebook builder): https://github.com/furqan-y-khan/pawpledge\nData: PetFinder.my Adoption Prediction & Pawpularity Contest starter datasets; synthetic logs with fixed seeds; no live PetFinder.my content is scraped.\nDemo video: https://www.youtube.com/watch?v=YOUR_VIDEO_ID (3 minutes, covers the full journey above).\n",
+      "content": "Live demo: https://furqan-y-khan.github.io/pawpledge/ \u00b7 Code: https://github.com/furqan-y-khan/pawpledge \u00b7 Notebook: https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models \u00b7 Video: https://www.youtube.com/watch?v=YOUR_VIDEO_ID\n\nThe problem\nA lonely \"Donate Now\" button rarely sparks giving. PetFinder.my \u2014 Malaysia's leading animal-welfare platform with 230,000+ animals listed and 89,000 adoptions \u2014 sees shelters and individual rescuers stretched thin; they have neither time for supply drives nor budget for AI tools that cost more to run than they raise. Meanwhile pet lovers share photos, vote on cuteness and boop animals every day \u2014 moments that currently fund nothing.\n\nThe product (testable in two minutes)\nPawPledge turns those moments into steady funding. It is a standalone web app and an embeddable widget for PetFinder.my pet pages (two lines of HTML).\n\nBoost a pet. Upload any photo (or pick a starter-dataset demo pet). Three models run in the browser via ONNX Runtime Web: PawPularity Vision returns a 0\u2013100 PawScore, 12 composition flags and plain-language coaching tips; a lightweight pet check confirms cat/dog/non-pet; the Adoption Forecaster turns a few listing fields into an adoption outlook. The moment becomes a shareable PawCard (PNG / Web Share).\nBoop it. One free boop per pet per day builds a streak and unlocks sponsor ringgit from a hard-capped Boop Pool (e.g. RM0.10 per verified boop, RM500 cap). Direct donations of RM5/10/20 use a simulated checkout with a sandbox receipt.\nRescue Spotlight &amp; Boop Battles. The ML Spotlight Picker ranks pets by 0.5 \u00d7 (PawScore/100) + 0.5 \u00d7 P(predicted stay \u226531 days) + 0.15 \u00d7 uncertainty, favouring cute pets predicted to wait longest. Daily battles add a second capped sponsor conversion; leaderboards and streaks reward repeat activity.\nShelter Studio. A demo dashboard with the boost-priority queue, predicted pace, slow-adoption risk, CSV export, embed snippet and a BoopGuard console where judges switch between a devoted fan and a bot burst and watch the exported ONNX model score each account.\nPremium. Pet Parent Plus (RM9.90/mo: unlimited reports, multi-photo best-pick, premium cards/badges, early access to new coaching features) and Shelter Pro (RM49/mo: bulk scoring, forecasts, priority queue, analytics, export, widget; first 20 listings free).\nThe same build covers all three category-award angles: Budget Deployment (RM0 server inference, static CDN, browser-cached models), Community Engagement (daily boops, streaks, Boop Battles, leaderboards, share cards) and Premium Features (testable Pet Parent Plus / Shelter Pro plans).\n\nWho pays, and how the money moves\nPayer\tWhy they pay\tFlow\nPet lovers\tImpulse micro-donations after a cute moment; streaks\tHosted checkout (FPX/card in production) \u2192 PetFinder.my trust account \u2192 verified shelter/rescuer. 100% of donations minus payment fees; 0% platform fee on donations.\nSponsors (local brands)\tMeasurable cause-marketing with a hard cap and report\tInvoiced Boop Pool (no card fee) \u2192 verified shelters; BoopGuard and caps protect the pool.\nPet owners\tBetter photos \u2192 faster adoption; identity/badges; impact report\tPet Parent Plus subscription; revenue funds platform operations so donations stay fee-free.\nShelters\tSave time on photo editing, prioritisation and reporting\tShelter Pro subscription; free for small rescuers (&lt;20 listings).\nSimulated vs production hooks. Every payment, subscription and sponsor pool in the demo is simulated and labelled \"Sandbox\" \u2014 no card fields are collected and no money moves. In production a hosted FPX/card checkout creates a payment intent; a signed webhook writes a ledger entry; donations settle into PetFinder.my's trust account and verified shelters receive scheduled payouts with statements. Sponsor pools are invoiced with a signed insertion order and a monthly impact report; premium plans use recurring billing. Sandbox receipts carry amounts, estimated fees, net-to-shelter and reference IDs so judges can test the flow end to end.\n\nThe models, validation and error analysis\nAll model metrics come from the public Notebook's 5-fold cross-validation, saved in metrics.json.\n\nPawPularity Vision \u2014 EfficientNet-B0, one head for the score (MSE) and one for the 12 flags (BCE), trained multi-task on 9,912 labelled PawPularity photos with a 5-fold stratified split. Out-of-fold RMSE 19.74, MAE 14.56, R\u00b2 0.081, mean flag average precision 0.696. Baselines: mean predictor RMSE 20.59; handcrafted colour/sharpness/edge features with ridge RMSE 20.53 and HistGradientBoosting RMSE 20.66 (3,000-image subset); a composition-flag oracle RMSE 20.59 \u2014 showing the raw image, not just metadata, carries the signal. Error analysis covers score-decile residuals, worst cases and per-flag AP. The Notebook exports the best-fold ONNX; a PyTorch re-check of that export gives max |\u0394score| = 2.1e-05, and the cell also produces an int8 variant for size comparison. Honest limits: PawPularity is page-view-derived and historical; the 12 flags are descriptive annotations that are only weakly correlated with the score in this starter data (|r| \u2264 0.03), so the coaching tips are expert-informed heuristics, not causal claims.\n\nAdoption Forecaster \u2014 LightGBM on 14,993 profiles with 5-fold CV, quadratic weighted kappa (QWK): full model (tabular + handcrafted text + TF-IDF/SVD + first-photo features from the PawPularity ensemble) QWK 0.420; ablations: tabular only 0.393, + photo features 0.398,\n\ndescription text 0.404. Baselines: majority 0.000; logistic regression on one-hot tabular 0.290. The browser ships a 21-feature MLP (profile fields + photo score/flags) with OOF QWK 0.296, exported to ONNX and parity-checked (max |\u0394| = &lt;1e-6). The Notebook reports both so the trade-off is visible; we use these predictions correlationally, not causally.\nBoopGuard \u2014 account-level LightGBM + deployable MLP on 25 behavioural features (velocity, device/IP sharing, account age, captcha behaviour, pet concentration, action mix). Data is a documented synthetic event log (6,000 accounts, 21 days, overlapping human/bot patterns; accounts split 80/20, no account in both sides): ROC-AUC 0.876, PR-AUC 0.729, best F1 0.733 at bot rate 4.8%; the exported MLP scores the Studio console live. This validates the pipeline and decision economics; production would retrain on real logs.\n\nSafeguards against bots and abuse\nOne boop per pet per day; per-account rate limits; captcha triggers; device/IP checks.\nBoopGuard risk score (block/hold/allow) plus 24-hour credit holds before sponsor conversion.\nSponsor pools have a hard cap and signed budget; conversions stop automatically when exhausted.\nOnly verified shelters receive payouts; transparent ledger with receipts and statements; refund/idempotency hooks for payments.\nNo scraping of live PetFinder.my; demo pets are starter-dataset samples; on-device inference means uploaded photos never leave the visitor's browser.\nOperating cost &amp; margin (per 1,000 monthly active users)\nDefaults in the app's calculator: 3% of MAU donate once a month, average RM12; 2.9% + RM1 payment fee per donation; one sponsor Boop Pool of RM500 per month; 2% of MAU on Pet Parent Plus at RM9.90/month; static CDN hosting + monitoring RM60/month; trust &amp; safety/support RM100/month; inference RM0 \u2014 models run in the browser (~16 MB cached once).\n\nLine\tPer month at 1,000 MAU\nDonations gross / payment fees / net to shelters\tRM 360 / RM 40 / RM 320\nSponsor Boop Pools (invoiced)\tRM 500\nExpected funds to shelters\tRM 820\nPremium MRR (covers platform ops)\tRM 198\nOperating cost (hosting + support + fees)\tRM 200\nCost per 1,000 active users\tRM 200.44 vs RM 820 funds raised\nCost as % of funds raised\t24.5%\nFixed hosting/support is shared as scale grows and inference stays at zero, so the margin improves. This is a hackathon model, not a financial forecast.\n\nLimitations and what we would do next\nHistorical datasets (2019 Malaysian profiles; page-view-derived PawPularity) mean distribution shift; recalibrate and fine-tune on current PetFinder.my data with the hosts' permission.\nPhoto-composition flags are descriptive, not causal; validate coaching tips with an A/B test on listing outcomes.\nBoopGuard's synthetic logs are a test harness; deploy on real event logs with drift monitoring and human review.\nThe sandbox checkout would be replaced by an FPX/card gateway with receipts and payout reconciliation; sponsor pools via invoicing.\nPet Parent Plus and Shelter Pro need a real account/billing backend, image moderation and fraud checks (the pet check model already warns on non-pet images).\nBoop Battles, leaderboards and streaks run locally; production needs a small serverless backend and moderation.\nReproducibility and links\nLive demo (public, no login): https://furqan-y-khan.github.io/pawpledge/\nPublic Kaggle Notebook (runs end-to-end, attached under Project Files): https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models\nPublic GitHub repo (app, models, training scripts, notebook builder): https://github.com/furqan-y-khan/pawpledge\nData: PetFinder.my Adoption Prediction &amp; Pawpularity Contest starter datasets; synthetic logs with fixed seeds; no live PetFinder.my content is scraped.\nDemo video: https://www.youtube.com/watch?v=YOUR_VIDEO_ID (3 minutes, covers the full journey above).\n",
+      "attachments": [
+        {
+          "fileType": ".ipynb",
+          "id": 57563,
+          "name": "pawpledge-ai-fur-good-models.ipynb",
+          "totalBytes": 101684,
+          "url": "https://storage.googleapis.com/kaggle-forum-message-attachments/3572262/57563/pawpledge-ai-fur-good-models.ipynb"
+        },
+        {
+          "fileType": ".zip",
+          "id": 57564,
+          "name": "pawpledge_submission_assets.zip",
+          "totalBytes": 19105378,
+          "url": "https://storage.googleapis.com/kaggle-forum-message-attachments/3572262/57564/pawpledge_submission_assets.zip"
+        }
+      ],
+      "parent": {},
+      "author": {
+        "displayName": "Furqan yaqub Khan ",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "url": "/furkaan309",
+        "tier": "CONTRIBUTOR",
+        "id": 1927688,
+        "progressionOptOut": false
+      },
+      "authorType": "TOPIC",
+      "votes": {},
+      "canDelete": true,
+      "isUserAuthor": true,
+      "kernelVersion": 0,
+      "feedbackTrackingData": {},
+      "teamUpInfo": {
+        "teamLeader": {
+          "displayName": "Furqan yaqub Khan ",
+          "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+          "url": "/furkaan309",
+          "userName": "furkaan309",
+          "tier": "CONTRIBUTOR",
+          "id": 1927688,
+          "profileUrl": "/furkaan309",
+          "performanceTier": "CONTRIBUTOR",
+          "userId": 1927688,
+          "progressionOptOut": false
+        },
+        "intro": ""
+      }
+    },
+    "type": "HACKATHON_PROJECT",
+    "coverImageUrl": "/writeups/134195/images/cover",
+    "writeUpLinks": [
+      {
+        "id": 220290,
+        "title": "Project Link / live demo",
+        "location": "ADDITIONAL_LINKS",
+        "url": "https://furqan-y-khan.github.io/pawpledge/",
+        "description": "PawPledge \u2014 Turn boops into bowls",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        }
+      },
+      {
+        "id": 220291,
+        "title": "GitHub Code Repo for PawPledge",
+        "sortKey": 1,
+        "location": "ADDITIONAL_LINKS",
+        "url": "https://github.com/furqan-y-khan/pawpledge",
+        "description": "GitHub - furqan-y-khan/pawpledge: PawPledge \u2014 on-device AI that turns boops into funding for PetFinder.my shelters and rescuers (PetFinder.my \u2013 AI Fur Good 2027 entry) \u00b7 GitHub",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        }
+      },
+      {
+        "id": 220292,
+        "title": "PawPledge \u2014 AI Fur Good models",
+        "sortKey": 2,
+        "location": "ADDITIONAL_LINKS",
+        "url": "https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models",
+        "kernelId": 153104217,
+        "description": "Kaggle Notebook",
+        "resource": {
+          "date": "2026-12-18T15:43:09.716Z",
+          "upvoteCount": 0,
+          "ownerUser": {
+            "displayName": "Furqan yaqub Khan ",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+            "url": "/furkaan309",
+            "userName": "furkaan309",
+            "tier": "CONTRIBUTOR",
+            "id": 1927688,
+            "profileUrl": "/furkaan309",
+            "performanceTier": "CONTRIBUTOR",
+            "userId": 1927688,
+            "progressionOptOut": false
+          },
+          "usabilityRating": 0,
+          "isPrivate": false,
+          "isPhoneVerified": true
+        },
+        "entityType": "KAGGLE_RESOURCE_TYPE_KERNELS"
+      },
+      {
+        "id": 220293,
+        "title": "PawPledge \u2014 Turn boops into bowls | PetFinder.my AI Fur Good 2027 demo",
+        "location": "CAROUSEL",
+        "url": "https://www.youtube.com/watch?v=EuZjSfZgT0s",
+        "description": "",
+        "mediaType": "VIDEO",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        }
+      },
+      {
+        "id": 220294,
+        "title": "home",
+        "sortKey": 1,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220294/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220294/images/original"
+      },
+      {
+        "id": 220295,
+        "title": "pawport",
+        "sortKey": 2,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220295/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220295/images/original"
+      },
+      {
+        "id": 220296,
+        "title": "pawcard",
+        "sortKey": 3,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220296/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220296/images/original"
+      },
+      {
+        "id": 220297,
+        "title": "adoption",
+        "sortKey": 4,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220297/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220297/images/original"
+      },
+      {
+        "id": 220298,
+        "title": "spotlight",
+        "sortKey": 5,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220298/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220298/images/original"
+      },
+      {
+        "id": 220299,
+        "title": "studio",
+        "sortKey": 6,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220299/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220299/images/original"
+      },
+      {
+        "id": 220300,
+        "title": "Boopgaurd",
+        "sortKey": 7,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220300/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220300/images/original"
+      },
+      {
+        "id": 220301,
+        "title": "plus",
+        "sortKey": 8,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220301/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220301/images/original"
+      },
+      {
+        "id": 220302,
+        "title": "models",
+        "sortKey": 9,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220302/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220302/images/original"
+      },
+      {
+        "id": 220303,
+        "title": "costs",
+        "sortKey": 10,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220303/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220303/images/original"
+      },
+      {
+        "id": 220304,
+        "title": "pawcard",
+        "sortKey": 11,
+        "location": "CAROUSEL",
+        "url": "/writeup-links/220304/images/cropped",
+        "description": "",
+        "mediaType": "IMAGE",
+        "resource": {
+          "upvoteCount": 0,
+          "usabilityRating": 0
+        },
+        "originalImageUrl": "/writeup-links/220304/images/original"
+      }
+    ],
+    "slug": "pawpledge-turn-boops-into-bowls",
+    "url": "/competitions/petfinder-ai-fur-good/writeups/pawpledge-turn-boops-into-bowls",
+    "createTime": "2026-12-19T10:19:29.984Z",
+    "updateTime": "2026-12-19T10:40:37.105Z",
+    "canEdit": true,
+    "canDelete": true,
+    "contentState": "PUBLISHED",
+    "license": {
+      "id": 13,
+      "name": "Attribution 4.0 International (CC BY 4.0)",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "agreementRequired": false
+    },
+    "authors": "Furqan yaqub Khan ",
+    "thumbnailImageUrl": "/writeups/134195/images/thumbnail",
+    "originalImageUrl": "/writeups/134195/images/original",
+    "imageInfo": {
+      "cardImageLeft": 559,
+      "cardImageHeight": 721,
+      "cardImageWidth": 721,
+      "coverImageHeight": 640,
+      "coverImageTop": 42,
+      "coverImageWidth": 1280
+    },
+    "collaborators": [
+      {
+        "displayName": "Furqan yaqub Khan ",
+        "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+        "url": "/furkaan309",
+        "userName": "furkaan309",
+        "tier": "CONTRIBUTOR",
+        "id": 1927688,
+        "profileUrl": "/furkaan309",
+        "performanceTier": "CONTRIBUTOR",
+        "userId": 1927688,
+        "progressionOptOut": false
+      }
+    ],
+    "publishTime": "2026-12-19T10:40:37.107Z",
+    "savedCoverImageUrl": "/writeups/134195/images/cover",
+    "savedThumbnailImageUrl": "/writeups/134195/images/thumbnail",
+    "isUserAuthor": true
+  },
+  "hackathon_track_ids": [
+    11048
+  ],
+  "competition_id": 179593,
+  "should_create_doi": true,
+  "update_time": "2026-12-19T10:40:37.151Z"
+}

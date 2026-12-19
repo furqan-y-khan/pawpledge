@@ -1,0 +1,72 @@
+{
+  "hackathon_write_ups": [
+    {
+      "id": 98735,
+      "team": {
+        "id": 17646270,
+        "teamName": "Furqan yaqub Khan ",
+        "competitionId": 179593,
+        "teamLeaderId": 1927688,
+        "teamMembers": [
+          {
+            "displayName": "Furqan yaqub Khan ",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+            "url": "/furkaan309",
+            "userName": "furkaan309",
+            "tier": "CONTRIBUTOR",
+            "id": 1927688,
+            "profileUrl": "/furkaan309",
+            "performanceTier": "CONTRIBUTOR",
+            "userId": 1927688,
+            "progressionOptOut": false
+          }
+        ]
+      },
+      "writeUp": {
+        "id": 134195,
+        "title": "PawPledge \u2014 Turn boops into bowls",
+        "subtitle": "On-device AI that turns everyday pet-lover moments into steady funding for shelters and rescuers.",
+        "type": "HACKATHON_PROJECT",
+        "coverImageUrl": "/writeups/134195/images/cover",
+        "url": "/competitions/petfinder-ai-fur-good/writeups/pawpledge-turn-boops-into-bowls",
+        "createTime": "2026-12-19T10:19:29.984Z",
+        "updateTime": "2026-12-19T10:40:37.105Z",
+        "canDelete": true,
+        "contentState": "PUBLISHED",
+        "license": {
+          "id": 13,
+          "name": "Attribution 4.0 International (CC BY 4.0)",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "agreementRequired": false
+        },
+        "authors": "Furqan yaqub Khan ",
+        "thumbnailImageUrl": "/writeups/134195/images/thumbnail",
+        "collaborators": [
+          {
+            "displayName": "Furqan yaqub Khan ",
+            "thumbnailUrl": "https://storage.googleapis.com/kaggle-avatars/thumbnails/default-thumb.png",
+            "url": "/furkaan309",
+            "userName": "furkaan309",
+            "tier": "CONTRIBUTOR",
+            "id": 1927688,
+            "profileUrl": "/furkaan309",
+            "performanceTier": "CONTRIBUTOR",
+            "userId": 1927688,
+            "progressionOptOut": false
+          }
+        ],
+        "publishTime": "2026-12-19T10:40:37.107Z",
+        "savedCoverImageUrl": "/writeups/134195/images/cover",
+        "savedThumbnailImageUrl": "/writeups/134195/images/thumbnail",
+        "isUserAuthor": true
+      },
+      "hackathonTrackIds": [
+        11048
+      ],
+      "competitionId": 179593,
+      "shouldCreateDoi": true,
+      "updateTime": "2026-12-19T10:40:37.151Z"
+    }
+  ],
+  "total_count": 1
+}
