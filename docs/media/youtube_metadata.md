@@ -24,5 +24,6 @@ Built for the PetFinder.my – AI Fur Good hackathon. Demo payments, sponsor poo
 **Tags (optional):**
 PetFinder, AI Fur Good, PawPularity, animal shelter, pet adoption, on-device AI, ONNX, Kaggle, hackathon, Malaysia
 
-**Visibility:** Public or Unlisted (both let judges open the link). Add to a playlist if you like.
+**Visibility:** Public (recommended; Unlisted also works if the link is accessible). Add to a playlist if you like.
 **Audience:** Not made for kids. **Language:** English. **Category:** Science & Technology or Nonprofits & Activism.
+**Custom thumbnail (optional):** `docs/media/youtube_thumbnail.png` (1280×720).

@@ -1,6 +1,7 @@
 """Render a 1200x630 media-gallery cover for the PawPledge Writeup."""
 import asyncio
 import json
+import shutil
 from pathlib import Path
 
 from playwright.async_api import async_playwright
@@ -74,6 +75,7 @@ async def main():
         await page.goto(html_path.as_uri(), wait_until="load")
         await page.wait_for_timeout(1000)
         await page.screenshot(path=str(OUT / "cover.png"))
+        shutil.copyfile(OUT / "cover.png", APP / "og-image.png")
         print("cover:", OUT / "cover.png")
         await b.close()
 

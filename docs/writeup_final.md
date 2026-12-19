@@ -35,6 +35,10 @@ PetFinder.my pet pages (two lines of HTML).
    premium cards/badges, early access to new coaching features) and Shelter Pro (RM49/mo: bulk scoring, forecasts, priority queue,
    analytics, export, widget; first 20 listings free).
 
+The same build covers all three category-award angles: **Budget Deployment** (RM0 server inference, static CDN,
+browser-cached models), **Community Engagement** (daily boops, streaks, Boop Battles, leaderboards, share cards) and
+**Premium Features** (testable Pet Parent Plus / Shelter Pro plans).
+
 ## Who pays, and how the money moves
 
 | Payer | Why they pay | Flow |
@@ -57,12 +61,12 @@ All model metrics come from the public Notebook's 5-fold cross-validation, saved
 
 **PawPularity Vision** — EfficientNet-B0, one head for the score (MSE) and one for the 12 flags (BCE), trained
 multi-task on **9,912** labelled PawPularity photos with a 5-fold stratified split. Out-of-fold
-**RMSE 19.76**, MAE 14.58, R² 0.079, mean flag average precision 0.696. Baselines: mean
+**RMSE 19.74**, MAE 14.56, R² 0.081, mean flag average precision 0.696. Baselines: mean
 predictor RMSE 20.59; handcrafted colour/sharpness/edge features with ridge RMSE 20.53
 and HistGradientBoosting RMSE 20.66 (3,000-image subset); a composition-flag oracle RMSE
 20.59 — showing the raw image, not just metadata, carries the signal. Error analysis covers
 score-decile residuals, worst cases and per-flag AP. The Notebook exports the best-fold ONNX; a PyTorch re-check
-of that export gives **max |Δscore| = 5.3e-05**, and the cell also produces an int8 variant for size
+of that export gives **max |Δscore| = 2.1e-05**, and the cell also produces an int8 variant for size
 comparison. Honest limits:
 PawPularity is page-view-derived and historical; the 12 flags are descriptive annotations that are only weakly
 correlated with the score in this starter data (|r| ≤ 0.03), so the coaching tips are expert-informed heuristics,
@@ -70,10 +74,10 @@ not causal claims.
 
 **Adoption Forecaster** — LightGBM on 14,993 profiles with 5-fold CV, quadratic weighted kappa (QWK): full model
 (tabular + handcrafted text + TF-IDF/SVD + first-photo features from the PawPularity ensemble) **QWK
-0.408**; ablations: tabular only 0.393, + photo features 0.395,
+0.420**; ablations: tabular only 0.393, + photo features 0.398,
 + description text 0.404. Baselines: majority 0.000; logistic regression on one-hot
 tabular 0.290. The browser ships a 21-feature MLP (profile fields + photo score/flags) with OOF
-**QWK 0.293**, exported to ONNX and parity-checked (**max |Δ| = 3.0e-08**). The Notebook reports both
+**QWK 0.296**, exported to ONNX and parity-checked (**max |Δ| = <1e-6**). The Notebook reports both
 so the trade-off is visible; we use these predictions correlationally, not causally.
 
 **BoopGuard** — account-level LightGBM + deployable MLP on 25 behavioural features (velocity, device/IP sharing,

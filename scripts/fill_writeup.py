@@ -19,6 +19,8 @@ def fpar(x):
     if x is None:
         return "n/a"
     x = float(x)
+    if abs(x) < 1e-9:
+        return "<1e-6"
     return f"{x:.1e}" if abs(x) < 1e-3 else f"{x:.6f}"
 
 

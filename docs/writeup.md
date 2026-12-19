@@ -35,6 +35,10 @@ PetFinder.my pet pages (two lines of HTML).
    premium cards/badges, early access to new coaching features) and Shelter Pro (RM49/mo: bulk scoring, forecasts, priority queue,
    analytics, export, widget; first 20 listings free).
 
+The same build covers all three category-award angles: **Budget Deployment** (RM0 server inference, static CDN,
+browser-cached models), **Community Engagement** (daily boops, streaks, Boop Battles, leaderboards, share cards) and
+**Premium Features** (testable Pet Parent Plus / Shelter Pro plans).
+
 ## Who pays, and how the money moves
 
 | Payer | Why they pay | Flow |

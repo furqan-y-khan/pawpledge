@@ -13,6 +13,8 @@ protects the pools. Pet owners and shelters can upgrade to premium plans.
 - **Competition Writeup:** see the competition page (link added once submitted)
 - **All payments / sponsor pools in the demo are simulated (sandbox). No real money moves.**
 
+![PawPledge home screen](docs/media/screenshots/01_home.png)
+
 ## Why it wins against the rubric
 
 | Category (weight) | How PawPledge scores |
@@ -45,8 +47,8 @@ docs/                    Concept, plan, submission checklist, screenshots
 
 | Model | Architecture | Validation | Size |
 |---|---|---|---|
-| **PawPularity Vision** | EfficientNet-B0, 13 heads (score + 12 flags), 5-fold CV | **OOF RMSE 19.76**, MAE 14.58, R² 0.079, flag mAP 0.696 (mean baseline 20.59); best-fold ONNX RMSE 19.15 | ~17 MB |
-| **Adoption Forecaster** | Full: LightGBM on tabular + description TF-IDF/SVD + photo features. App: compact 21-feature MLP | Full **QWK 0.408**; browser MLP **QWK 0.293**; ablations + baselines in `metrics.json` | <0.1 MB |
+| **PawPularity Vision** | EfficientNet-B0, 13 heads (score + 12 flags), 5-fold CV | **OOF RMSE 19.74**, MAE 14.56, R² 0.081, flag mAP 0.696 (mean baseline 20.59); best-fold ONNX RMSE 19.14 | ~17 MB |
+| **Adoption Forecaster** | Full: LightGBM on tabular + description TF-IDF/SVD + photo features. App: compact 21-feature MLP | Full **QWK 0.420**; browser MLP **QWK 0.296**; ablations + baselines in `metrics.json` | <0.1 MB |
 | **BoopGuard** | LightGBM + deployable MLP on 25 account-behaviour features | Held-out-account **ROC-AUC 0.876 / PR-AUC 0.729** on **synthetic** logs (bot rate 4.8%) | <0.1 MB |
 | **PetCheck** | ImageNet MobileNetV3-Small | Cat vs dog vs not-a-pet check (client-side) | ~10 MB |
 

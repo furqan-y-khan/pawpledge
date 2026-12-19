@@ -253,7 +253,7 @@ def build_audio(durations, scenes):
 def mux(video, voice):
     out = MEDIA / "pawpledge_demo_3min.mp4"
     run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(video), "-i", str(voice),
-         "-filter_complex", "[1:a]apad[a]", "-map", "0:v", "-map", "[a]", "-shortest",
+         "-filter_complex", "[1:a]loudnorm=I=-16:LRA=11:TP=-1.5,apad[a]", "-map", "0:v", "-map", "[a]", "-shortest",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)])
     dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)]))

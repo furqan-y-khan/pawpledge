@@ -7,7 +7,7 @@ Two steps need your logged-in accounts (the Kaggle API token cannot create a Wri
 
 1. Open https://studio.youtube.com and upload `docs/media/pawpledge_demo_3min.mp4` (142 s, 1280×720, voiceover).
 2. Use the ready-made title/description/tags in `docs/media/youtube_metadata.md`.
-3. Visibility: **Public** or **Unlisted** (both let judges open the link).
+3. Visibility: **Public** (recommended; Unlisted also works if the link is accessible).
 4. Paste the final URL into `docs/video_url.txt`, then run:
    `python scripts/fill_writeup.py`
    (this updates the video link inside the Writeup + `writeup_body.md`).
@@ -16,10 +16,12 @@ Two steps need your logged-in accounts (the Kaggle API token cannot create a Wri
 ## 2) Create and submit the Kaggle Writeup
 
 1. Open https://www.kaggle.com/competitions/petfinder-ai-fur-good → Writeups → create one Writeup.
-2. Choose **Main Track** if a track is requested.
+2. Choose **Main Track** if a track is requested (it is the only track; Category Awards are separate).
 3. **Title:** `PawPledge — Turn boops into bowls`
 4. **Subtitle:** `On-device AI that turns everyday pet-lover moments into steady funding for shelters and rescuers.`
-5. **Body:** paste the content of `docs/writeup_body.md` (starts with `**Live demo:**`; ≈1,390 words, under 1,500).
+5. **Body:** paste the content of `docs/writeup_body.md` (starts with `**Live demo:**`; ≈1,440 words, under 1,500).
+   Note: `writeup_body.md` still contains `YOUR_VIDEO_ID` until the YouTube link is filled — send me the link
+   (or put it in `docs/video_url.txt` and run `python scripts/fill_writeup.py`) before pasting.
 6. **Media Gallery:**
    - `docs/media/cover.png` (cover)
    - `docs/media/screenshots/01_home.png` … `12_mobile_spotlight.png`
@@ -27,11 +29,14 @@ Two steps need your logged-in accounts (the Kaggle API token cannot create a Wri
 7. **Project Files:** attach the public Notebook
    `https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models`
    (or search `pawpledge-ai-fur-good-models` via "Add Notebook").
-8. Links already inside the body:
+8. If the form has a **Project Link / live demo** field, put
+   `https://furqan-y-khan.github.io/pawpledge/` (it is also linked inside the body).
+9. Links already inside the body:
    - Live demo: https://furqan-y-khan.github.io/pawpledge/
    - GitHub: https://github.com/furqan-y-khan/pawpledge
    - Notebook: https://www.kaggle.com/code/furkaan309/pawpledge-ai-fur-good-models
-9. Click **Submit** (not just save draft). You can edit/resubmit until **2027-02-28 23:59 UTC**.
+10. Click **Submit** (not just save draft). You can edit/resubmit until **2027-02-28 23:59 UTC**
+    (the competition allows one Writeup; drafts are not judged).
 
 ## Already live / verified
 
