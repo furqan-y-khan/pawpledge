@@ -36,3 +36,7 @@ scripts/_test_*.py
 scripts/probe_*.py
 scripts/search_kaggle_bundles.py
 scripts/assemble_preview_metrics.py
+kaggle/notebook/writeup_*.json
+kaggle/notebook/api_v1_probe.txt
+kaggle/notebook/create_writeup_probe.txt
+docs/media/writeup_page.png

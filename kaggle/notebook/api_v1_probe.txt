@@ -1,3 +1,0 @@
-competitions.HackathonApiService/GetHackathonOverview | 200 | application/json | 48082 bytes | {"pages":[{"competitionId":179593,"name":"rules","content":"## ENTRY IN THIS COMPETITION CONSTITUTES YOUR ACCEPTANCE OF THESE OFFICIAL COMPETITION RUL
-competitions.CompetitionService/ListCompetitions | 404 | text/html; charset=utf-8 | 5609 bytes |     <!DOCTYPE html>  <html lang="en">    <head>    <title>Kaggle: Your Home for Data Science</title>    <meta charset="utf-8" />      <meta name="robo
-users.UsersService/GetMyAttributes | 404 | text/html; charset=utf-8 | 5609 bytes |     <!DOCTYPE html>  <html lang="en">    <head>    <title>Kaggle: Your Home for Data Science</title>    <meta charset="utf-8" />      <meta name="robo
